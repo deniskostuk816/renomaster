@@ -1,0 +1,5231 @@
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+}
+* { -webkit-text-size-adjust: 100%; }
+</style>
+
+<section id="reno-menu">
+
+<style id="reno-menu-fonts"></style>
+
+<style>
+#reno-menu *,
+#reno-menu *::before,
+#reno-menu *::after{box-sizing:border-box;margin:0;padding:0;}
+
+#reno-menu{position:fixed;top:0;left:0;width:100%;z-index:9999;transition:background 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;}
+
+#reno-menu .rmenu-inner{max-width:1280px;margin:0 auto;padding:22px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;transition:padding 0.35s ease;}
+
+#reno-menu.rmenu-scrolled .rmenu-inner{padding:14px 40px;}
+
+#reno-menu .rmenu-logo{font-size:20px;font-weight:700;letter-spacing:-0.01em;text-decoration:none !important;flex-shrink:0;}
+
+#reno-menu .rmenu-links{display:flex;align-items:center;gap:32px;list-style:none;}
+
+#reno-menu .rmenu-links a{font-size:13px;font-weight:500;letter-spacing:0.02em;text-decoration:none !important;position:relative;padding:4px 0;transition:opacity 0.2s ease;white-space:nowrap;}
+
+#reno-menu .rmenu-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;transition:width 0.25s ease;}
+
+#reno-menu .rmenu-links a:hover::after{width:100%;}
+
+#reno-menu .rmenu-right{display:flex;align-items:center;gap:18px;flex-shrink:0;}
+
+#reno-menu .rmenu-phone{font-size:13px;font-weight:600;text-decoration:none !important;white-space:nowrap;}
+
+#reno-menu .rmenu-cta{display:inline-block;padding:11px 26px;font-size:13px;font-weight:600;letter-spacing:0.03em;text-decoration:none !important;border-radius:3px;border:1.5px solid transparent;cursor:pointer;white-space:nowrap;transition:transform 0.2s ease, box-shadow 0.2s ease;}
+
+#reno-menu .rmenu-cta:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,0.25);}
+
+#reno-menu .rmenu-burger{display:none;width:26px;height:20px;position:relative;cursor:pointer;flex-shrink:0;background:none;border:none;padding:0;}
+
+#reno-menu .rmenu-burger span{position:absolute;left:0;width:100%;height:2px;border-radius:2px;transition:transform 0.3s ease, opacity 0.3s ease, top 0.3s ease;}
+
+#reno-menu .rmenu-burger span:nth-child(1){top:0;}
+#reno-menu .rmenu-burger span:nth-child(2){top:9px;}
+#reno-menu .rmenu-burger span:nth-child(3){top:18px;}
+
+#reno-menu.rmenu-open .rmenu-burger span:nth-child(1){top:9px;transform:rotate(45deg);}
+#reno-menu.rmenu-open .rmenu-burger span:nth-child(2){opacity:0;}
+#reno-menu.rmenu-open .rmenu-burger span:nth-child(3){top:9px;transform:rotate(-45deg);}
+
+#reno-menu .rmenu-mobile{position:fixed;top:0;left:0;width:100%;height:100%;z-index:9998;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;opacity:0;pointer-events:none;transition:opacity 0.3s ease;}
+
+#reno-menu.rmenu-open .rmenu-mobile{opacity:1;pointer-events:all;}
+
+#reno-menu .rmenu-mobile a{font-size:22px;font-weight:600;text-decoration:none !important;}
+
+@media (max-width:900px){
+  #reno-menu .rmenu-links{display:none;}
+  #reno-menu .rmenu-phone{display:none;}
+  #reno-menu .rmenu-burger{display:block;}
+  #reno-menu .rmenu-inner{padding:18px 20px;}
+}
+
+@media (prefers-reduced-motion:reduce){
+  #reno-menu, #reno-menu *{transition:none !important;}
+}
+</style>
+
+<div class="rmenu-inner">
+  <a href="#reno-hero" class="rmenu-logo" id="rmenuLogo"></a>
+  <ul class="rmenu-links" id="rmenuLinks"></ul>
+  <div class="rmenu-right">
+    <a class="rmenu-phone" id="rmenuPhone"></a>
+    <a class="rmenu-cta" id="rmenuCta"></a>
+    <button class="rmenu-burger" id="rmenuBurger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</div>
+
+<div class="rmenu-mobile" id="rmenuMobile"></div>
+
+<script>
+(function(){
+
+  /* ========================================================
+     CONFIG — ЗМІНЮЙТЕ ТІЛЬКИ ТУТ
+     ======================================================== */
+  var CONFIG = {
+
+    logoText: "RenoMaster",              /* ЗМІНИТИ: назва компанії/лого */
+
+    links: [                             /* ЗМІНИТИ: пункти меню (href = id секції) */
+      { text: "Роботи",   href: "#our-works-block" },
+      { text: "Переваги", href: "#reno-adv" },
+      { text: "Етапи",    href: "#stages-block" },
+      { text: "Послуги",  href: "#sb2" },
+      { text: "Про нас",  href: "#about-block" },
+      { text: "Галерея",  href: "#gallery-block" },
+      { text: "Відгуки",  href: "#reno-rev" },
+      { text: "Контакти", href: "#reno-contact" }
+    ],
+
+    phoneText: "+38 (067) 000-00-00",    /* ЗМІНИТИ */
+    phoneHref: "tel:+380670000000",      /* ЗМІНИТИ */
+
+    ctaText: "Замовити",                 /* ЗМІНИТИ */
+    ctaHref: "#popup:myform",            /* НЕ МІНЯТИ якщо хочете щоб відкривався поп-ап */
+
+    /* --- КОЛЬОРИ (стан "у шапці", напівпрозорий) --- */
+    colorBgTop:        "rgba(15,13,10,0.0)",
+    colorBgScrolled:    "rgba(15,13,10,0.94)",
+    colorText:          "#f5f0e8",
+    colorAccent:        "#c49c61",
+    colorCtaBg:         "#c49c61",
+    colorCtaText:       "#0f0d0b",
+    colorCtaBorder:     "#c49c61",
+    colorMobileBg:      "#0f0d0b",
+
+    /* --- ШРИФТИ --- */
+    fontHeading:    "Cormorant Garamond",
+    fontBody:       "Inter",
+    fontHeadingUrl: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap",
+    fontBodyUrl:    "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+  };
+  /* ======================================================== */
+
+
+  var fontStyle = document.getElementById('reno-menu-fonts');
+  fontStyle.textContent =
+    '@import url("' + CONFIG.fontHeadingUrl + '");\n' +
+    '@import url("' + CONFIG.fontBodyUrl + '");';
+
+  var fH = '"' + CONFIG.fontHeading + '", serif';
+  var fB = '"' + CONFIG.fontBody + '", sans-serif';
+
+  var menu = document.getElementById('reno-menu');
+  menu.style.background = CONFIG.colorBgTop;
+
+  var logo = document.getElementById('rmenuLogo');
+  logo.textContent = CONFIG.logoText;
+  logo.style.color = CONFIG.colorText;
+  logo.style.fontFamily = fH;
+
+  var linksWrap = document.getElementById('rmenuLinks');
+  var mobileWrap = document.getElementById('rmenuMobile');
+  mobileWrap.style.backgroundColor = CONFIG.colorMobileBg;
+
+  CONFIG.links.forEach(function(l){
+    var a = document.createElement('a');
+    a.textContent = l.text;
+    a.href = l.href;
+    a.style.color = CONFIG.colorText;
+    a.style.fontFamily = fB;
+    linksWrap.appendChild(a);
+
+    var am = document.createElement('a');
+    am.textContent = l.text;
+    am.href = l.href;
+    am.style.color = CONFIG.colorText;
+    am.style.fontFamily = fH;
+    am.addEventListener('click', function(){ closeMobile(); });
+    mobileWrap.appendChild(am);
+  });
+
+  var underlineStyle = document.createElement('style');
+  underlineStyle.textContent = '#reno-menu .rmenu-links a::after{background:' + CONFIG.colorAccent + ';}';
+  document.head.appendChild(underlineStyle);
+
+  var phone = document.getElementById('rmenuPhone');
+  phone.textContent = CONFIG.phoneText;
+  phone.href = CONFIG.phoneHref;
+  phone.style.color = CONFIG.colorText;
+  phone.style.fontFamily = fB;
+
+  var cta = document.getElementById('rmenuCta');
+  cta.textContent = CONFIG.ctaText;
+  cta.href = CONFIG.ctaHref;
+  cta.style.background = CONFIG.colorCtaBg;
+  cta.style.borderColor = CONFIG.colorCtaBorder;
+  cta.style.setProperty('color', CONFIG.colorCtaText, 'important');
+  cta.style.fontFamily = fB;
+
+  /* Бургер (мобільне меню) */
+  var burger = document.getElementById('rmenuBurger');
+  burger.querySelectorAll('span').forEach(function(s){ s.style.background = CONFIG.colorText; });
+
+  function closeMobile(){ menu.classList.remove('rmenu-open'); document.body.style.overflow = ''; }
+
+  burger.addEventListener('click', function(){
+    var isOpen = menu.classList.toggle('rmenu-open');
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+
+  /* Зміна фону при скролі */
+  function onScroll(){
+    if (window.scrollY > 40) {
+      menu.classList.add('rmenu-scrolled');
+      menu.style.background = CONFIG.colorBgScrolled;
+      menu.style.boxShadow = '0 4px 24px rgba(0,0,0,0.25)';
+    } else {
+      menu.classList.remove('rmenu-scrolled');
+      menu.style.background = CONFIG.colorBgTop;
+      menu.style.boxShadow = 'none';
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+})();
+</script>
+
+</section>
+<section id="reno-hero">
+ 
+<style id="reno-fonts"></style>
+ 
+<style>
+/* ===================== RESET & BASE ===================== */
+#reno-hero *,
+#reno-hero *::before,
+#reno-hero *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+ 
+/* ===================== SECTION ===================== */
+#reno-hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+ 
+/* ===================== BACKGROUND IMAGE ===================== */
+#reno-hero .reno-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: scale(1.06);
+  transition: transform 8s ease-out;
+  will-change: transform;
+}
+ 
+#reno-hero.reno-loaded .reno-bg {
+  transform: scale(1);
+}
+ 
+/* ===================== OVERLAY ===================== */
+#reno-hero .reno-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+ 
+/* ===================== CONTENT WRAPPER ===================== */
+#reno-hero .reno-content {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  width: 100%;
+  padding: 60px 32px;
+  text-align: left;
+}
+ 
+/* ===================== EYEBROW ===================== */
+#reno-hero .reno-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 2px;
+  margin-bottom: 28px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s ease 0.1s, transform 0.6s ease 0.1s;
+}
+ 
+/* ===================== HEADING — ЗМІНЕНО clamp ===================== */
+#reno-hero .reno-heading {
+  font-size: clamp(28px, 4vw, 52px); /* ЗМІНЕНО: було clamp(36px, 6vw, 72px) */
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease 0.25s, transform 0.7s ease 0.25s;
+}
+ 
+#reno-hero .reno-heading em {
+  font-style: normal;
+  position: relative;
+  display: inline;
+}
+ 
+/* ===================== SUBHEADING ===================== */
+#reno-hero .reno-sub {
+  font-size: clamp(15px, 1.8vw, 19px);
+  font-weight: 400;
+  line-height: 1.65;
+  max-width: 560px;
+  margin-bottom: 44px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s ease 0.4s, transform 0.7s ease 0.4s;
+}
+ 
+/* ===================== BUTTONS ===================== */
+#reno-hero .reno-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s ease 0.55s, transform 0.7s ease 0.55s;
+}
+ 
+#reno-hero .reno-btn {
+  display: inline-block;
+  padding: 15px 34px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none !important;
+  border-radius: 3px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+  white-space: nowrap;
+}
+ 
+#reno-hero .reno-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+}
+ 
+#reno-hero .reno-btn:active {
+  transform: translateY(-1px);
+}
+ 
+/* ===================== SCROLL INDICATOR ===================== */
+#reno-hero .reno-scroll {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.6s ease 1s;
+}
+ 
+#reno-hero.reno-loaded .reno-scroll {
+  opacity: 0.55;
+}
+ 
+#reno-hero .reno-scroll-line {
+  width: 1px;
+  height: 44px;
+  position: relative;
+  overflow: hidden;
+}
+ 
+#reno-hero .reno-scroll-line::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  animation: renoScrollLine 1.8s ease-in-out infinite;
+}
+ 
+@keyframes renoScrollLine {
+  0%   { top: -100%; }
+  50%  { top: 0%; }
+  100% { top: 100%; }
+}
+ 
+#reno-hero .reno-scroll-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+ 
+/* ===================== ANIMATE IN ===================== */
+#reno-hero.reno-loaded .reno-eyebrow,
+#reno-hero.reno-loaded .reno-heading,
+#reno-hero.reno-loaded .reno-sub,
+#reno-hero.reno-loaded .reno-buttons {
+  opacity: 1;
+  transform: translateY(0);
+}
+ 
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 640px) {
+  #reno-hero .reno-content {
+    padding: 48px 20px;
+    text-align: center;
+  }
+  #reno-hero .reno-sub {
+    max-width: 100%;
+  }
+  #reno-hero .reno-buttons {
+    justify-content: center;
+  }
+  #reno-hero .reno-heading {
+    font-size: clamp(24px, 7vw, 36px); /* ЗМІНЕНО: було clamp(32px, 9vw, 48px) */
+  }
+}
+ 
+/* ===================== REDUCED MOTION ===================== */
+@media (prefers-reduced-motion: reduce) {
+  #reno-hero .reno-bg,
+  #reno-hero .reno-eyebrow,
+  #reno-hero .reno-heading,
+  #reno-hero .reno-sub,
+  #reno-hero .reno-buttons,
+  #reno-hero .reno-scroll,
+  #reno-hero .reno-btn {
+    transition: none !important;
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+</style>
+ 
+<div class="reno-bg" id="renoBg" role="img" aria-label=""></div>
+<div class="reno-overlay" id="renoOverlay"></div>
+ 
+<div class="reno-content">
+  <span class="reno-eyebrow" id="renoEyebrow"></span>
+  <h1 class="reno-heading" id="renoHeading"></h1>
+  <p class="reno-sub" id="renoSub"></p>
+  <div class="reno-buttons" id="renoButtons"></div>
+</div>
+ 
+<div class="reno-scroll" id="renoScroll" aria-hidden="true">
+  <div class="reno-scroll-line" id="renoScrollLine"></div>
+  <span class="reno-scroll-label" id="renoScrollLabel"></span>
+</div>
+ 
+<script>
+(function () {
+ 
+  /* ========================================================
+     CONFIG — ЗМІНЮЙТЕ ТІЛЬКИ ТУТ
+     ======================================================== */
+  var CONFIG = {
+ 
+    /* --- ЗАГОЛОВОК --- */
+    headingLevel: "h1",
+    eyebrow:      "Ремонт квартир та будинкiв",
+    heading:      "Перетворимо ваш простір на місце, де хочеться жити — без стресу, затримок та прихованих витрат",
+    subheading:   "Проектування, оздоблення та ремонт пiд ключ. Дотримуємось термiнiв, прозора кошторисна документацiя — жодних прихованих доплат.",
+ 
+    /* --- КНОПКИ --- */
+    btn1Text:  "Розрахувати вартiсть",
+    btn1Link:  "#popup:myform",
+    btn2Text:  "Переглянути роботи",
+    btn2Link:  "#rec2369620113",
+ 
+    /* --- ФОТО --- */
+    bgImage:   "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1800&q=80",
+    bgAlt:     "Сучасний iнтер'єр квартири пiсля ремонту",
+ 
+    /* --- КОЛЬОРИ --- */
+    colorBg:            "#0f0d0b",
+    colorOverlayFrom:   "rgba(10,8,6,0.92)",
+    colorOverlayTo:     "rgba(10,8,6,0.62)",
+    colorEyebrowBg:     "rgba(196,156,97,0.18)",
+    colorEyebrowText:   "#c49c61",
+    colorHeading:       "#f5f0e8",
+    colorHeadingAccent: "#c49c61",
+    colorSub:           "rgba(245,240,232,0.78)",
+    colorBtn1Bg:        "#c49c61",
+    colorBtn1Text:      "#0f0d0b",
+    colorBtn1Border:    "#c49c61",
+    colorBtn2Bg:        "transparent",
+    colorBtn2Text:      "#f5f0e8",
+    colorBtn2Border:    "rgba(245,240,232,0.45)",
+    colorScrollLine:    "#c49c61",
+    colorScrollLabel:   "#f5f0e8",
+ 
+    /* --- SCROLL --- */
+    scrollLabel: "scroll",
+ 
+    /* --- ШРИФТИ --- */
+    fontHeading:    "Cormorant Garamond",
+    fontBody:       "Inter",
+    fontHeadingUrl: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap",
+    fontBodyUrl:    "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+  };
+  /* ======================================================== */
+ 
+ 
+  /* --- Шрифти --- */
+  var fontStyle = document.getElementById('reno-fonts');
+  fontStyle.textContent =
+    '@import url("' + CONFIG.fontHeadingUrl + '");\n' +
+    '@import url("' + CONFIG.fontBodyUrl + '");';
+ 
+  /* --- Рівень заголовку --- */
+  var headingEl = document.getElementById('renoHeading');
+  var targetTag = (CONFIG.headingLevel || 'h2').toLowerCase();
+  if (headingEl.tagName.toLowerCase() !== targetTag) {
+    var newH = document.createElement(targetTag);
+    newH.className = headingEl.className;
+    newH.id = headingEl.id;
+    headingEl.parentNode.replaceChild(newH, headingEl);
+    headingEl = newH;
+  }
+ 
+  /* --- Фото та overlay --- */
+  var bg = document.getElementById('renoBg');
+  bg.style.backgroundImage = 'url("' + CONFIG.bgImage + '")';
+  bg.style.backgroundColor = CONFIG.colorBg;
+  bg.setAttribute('aria-label', CONFIG.bgAlt);
+ 
+  var overlay = document.getElementById('renoOverlay');
+  overlay.style.background =
+    'linear-gradient(120deg, ' + CONFIG.colorOverlayFrom + ' 0%, ' + CONFIG.colorOverlayTo + ' 100%)';
+ 
+  /* --- Eyebrow --- */
+  var eyebrow = document.getElementById('renoEyebrow');
+  eyebrow.textContent      = CONFIG.eyebrow;
+  eyebrow.style.background = CONFIG.colorEyebrowBg;
+  eyebrow.style.color      = CONFIG.colorEyebrowText;
+  eyebrow.style.fontFamily = '"' + CONFIG.fontBody + '", sans-serif';
+ 
+  /* --- Heading --- */
+  var words = CONFIG.heading.split(' ');
+  headingEl.innerHTML = '<em>' + words[0] + '</em> ' + words.slice(1).join(' ');
+  headingEl.style.color      = CONFIG.colorHeading;
+  headingEl.style.fontFamily = '"' + CONFIG.fontHeading + '", serif';
+  var accentEm = headingEl.querySelector('em');
+  if (accentEm) accentEm.style.color = CONFIG.colorHeadingAccent;
+ 
+  /* --- Subheading --- */
+  var sub = document.getElementById('renoSub');
+  sub.textContent      = CONFIG.subheading;
+  sub.style.color      = CONFIG.colorSub;
+  sub.style.fontFamily = '"' + CONFIG.fontBody + '", sans-serif';
+ 
+  /* --- Кнопки --- */
+  var btnsWrap = document.getElementById('renoButtons');
+ 
+  function makeBtn(text, href, bg, color, border) {
+    var a = document.createElement('a');
+    a.className   = 'reno-btn';
+    a.textContent = text;
+    a.href        = href;
+    a.style.cssText =
+      'background:' + bg + ';' +
+      'color:' + color + '!important;' +
+      'border-color:' + border + ';' +
+      'font-family:"' + CONFIG.fontBody + '",sans-serif;';
+    return a;
+  }
+ 
+  btnsWrap.appendChild(makeBtn(
+    CONFIG.btn1Text, CONFIG.btn1Link,
+    CONFIG.colorBtn1Bg, CONFIG.colorBtn1Text, CONFIG.colorBtn1Border
+  ));
+  btnsWrap.appendChild(makeBtn(
+    CONFIG.btn2Text, CONFIG.btn2Link,
+    CONFIG.colorBtn2Bg, CONFIG.colorBtn2Text, CONFIG.colorBtn2Border
+  ));
+ 
+  /* --- Scroll indicator --- */
+  var scrollWrap  = document.getElementById('renoScroll');
+  var scrollLine  = document.getElementById('renoScrollLine');
+  var scrollLabel = document.getElementById('renoScrollLabel');
+ 
+  if (CONFIG.scrollLabel) {
+    scrollLabel.textContent      = CONFIG.scrollLabel;
+    scrollLabel.style.color      = CONFIG.colorScrollLabel;
+    scrollLabel.style.fontFamily = '"' + CONFIG.fontBody + '",sans-serif';
+    scrollLine.style.background  = 'transparent';
+    var pseudo = document.createElement('style');
+    pseudo.textContent =
+      '#reno-hero .reno-scroll-line::after { background: ' + CONFIG.colorScrollLine + '; }';
+    document.head.appendChild(pseudo);
+  } else {
+    scrollWrap.style.display = 'none';
+  }
+ 
+  /* --- Анімація входу --- */
+  var section = document.getElementById('reno-hero');
+  section.style.backgroundColor = CONFIG.colorBg;
+ 
+  requestAnimationFrame(function () {
+    setTimeout(function () {
+      section.classList.add('reno-loaded');
+    }, 80);
+  });
+ 
+})();
+</script>
+ 
+</section>
+
+<section id="our-works-block" aria-label="Наші роботи">
+  <div id="works-root"></div>
+</section>
+ 
+<script>
+var CONFIG = {
+ 
+  fontHeading: "Cormorant Garamond",
+  fontBody: "Montserrat",
+  fontHeadingUrl: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&display=swap",
+  fontBodyUrl: "https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap",
+ 
+  headingLevel: "h2",
+ 
+  eyebrow: "ПОРТФОЛІО",
+  heading: "Наші роботи",
+  subheading: "Кожен проєкт — це унікальна історія простору. Ось деякі з наших реалізованих робіт.",
+  ctaText: "Переглянути всі проєкти",
+  ctaUrl: "#portfolio",
+ 
+  projects: [
+    {
+      img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",
+      alt: "Ремонт квартири у сучасному стилі, вітальня з великими вікнами",
+      tag: "Квартира",
+      title: "Сучасний мінімалізм",
+      area: "87 м²",
+      duration: "3 місяці",
+      price: "100 000 грн"  /* ЗМІНИТИ — вартість проєкту */
+    },
+    {
+      img: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80",
+      alt: "Ремонт приватного будинку, кухня-їдальня відкритого планування",
+      tag: "Будинок",
+      title: "Затишний заміський дім",
+      area: "210 м²",
+      duration: "7 місяців",
+      price: "300 000 грн"  /* ЗМІНИТИ */
+    },
+    {
+      img: "https://images.unsplash.com/photo-1560448204-603b3fc33ddc?w=800&q=80",
+      alt: "Оздоблення офісу у стилі loft, відкритий простір",
+      tag: "Комерція",
+      title: "Офіс у стилі лофт",
+      area: "340 м²",
+      duration: "4 місяці",
+      price: "250 000 грн"  /* ЗМІНИТИ */
+    },
+    {
+      img: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80",
+      alt: "Ремонт ванної кімнати з мармуровою плиткою та підсвіткою",
+      tag: "Ванна кімната",
+      title: "Спа-ванна з мармуром",
+      area: "18 м²",
+      duration: "6 тижнів",
+      price: "500 000 грн"  /* ЗМІНИТИ */
+    },
+    {
+      img: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80",
+      alt: "Дизайн спальні у скандинавському стилі, натуральне дерево та біле",
+      tag: "Спальня",
+      title: "Скандинавська спальня",
+      area: "24 м²",
+      duration: "3 тижні",
+      price: "150 000 грн"  /* ЗМІНИТИ */
+    },
+    {
+      img: "https://images.unsplash.com/photo-1600121848594-d8644e57abab?w=800&q=80",
+      alt: "Ремонт під ключ двокімнатної квартири, вітальня та кухня",
+      tag: "Квартира",
+      title: "Ремонт під ключ за 90 днів",
+      area: "64 м²",
+      duration: "90 днів",
+      price: "400 000 грн"  /* ЗМІНИТИ */
+    }
+  ],
+ 
+  colorBg: "#0f0f0f",
+  colorBgCard: "#1a1a1a",
+  colorBgCardHover: "#212121",
+  colorAccent: "#C9A96E",
+  colorTextPrimary: "#FFFFFF",
+  colorTextSecondary: "#A0A0A0",
+  colorTextTag: "#C9A96E",
+  colorTagBg: "rgba(201,169,110,0.12)",
+  colorTagBorder: "rgba(201,169,110,0.35)",
+  colorBtnBg: "#C9A96E",
+  colorBtnText: "#0f0f0f",
+  colorBtnBorder: "#C9A96E",
+  colorBtnHoverBg: "transparent",
+  colorBtnHoverText: "#C9A96E",
+  colorOverlay: "rgba(15,15,15,0.45)",
+  colorDivider: "rgba(201,169,110,0.25)"
+};
+ 
+(function() {
+  var styleId = "works-fonts-style";
+  if (!document.getElementById(styleId)) {
+    var s = document.createElement("style");
+    s.id = styleId;
+    s.innerHTML =
+      "@import url('" + CONFIG.fontHeadingUrl + "');\n" +
+      "@import url('" + CONFIG.fontBodyUrl + "');";
+    document.head.appendChild(s);
+  }
+})();
+ 
+(function() {
+  var root = document.getElementById("works-root");
+  if (!root) return;
+ 
+  var styleId = "works-block-style";
+  if (!document.getElementById(styleId)) {
+    var css = "\
+#our-works-block {\
+  background: " + CONFIG.colorBg + ";\
+  padding: 100px 20px 110px;\
+  border-top: 1px solid " + CONFIG.colorDivider + ";\
+}\
+.works-inner {\
+  max-width: 1200px;\
+  margin: 0 auto;\
+}\
+.works-header {\
+  text-align: center;\
+  margin-bottom: 64px;\
+}\
+.works-eyebrow {\
+  font-family: '" + CONFIG.fontBody + "', sans-serif;\
+  font-size: 11px;\
+  letter-spacing: 3px;\
+  color: " + CONFIG.colorAccent + ";\
+  text-transform: uppercase;\
+  display: block;\
+  margin-bottom: 18px;\
+}\
+.works-heading {\
+  font-family: '" + CONFIG.fontHeading + "', serif;\
+  font-size: clamp(36px, 5vw, 60px);\
+  font-weight: 400;\
+  color: " + CONFIG.colorTextPrimary + ";\
+  margin: 0 0 20px;\
+  line-height: 1.1;\
+}\
+.works-heading span {\
+  color: " + CONFIG.colorAccent + ";\
+}\
+.works-subheading {\
+  font-family: '" + CONFIG.fontBody + "', sans-serif;\
+  font-size: 16px;\
+  color: " + CONFIG.colorTextSecondary + ";\
+  max-width: 520px;\
+  margin: 0 auto;\
+  line-height: 1.7;\
+}\
+.works-grid {\
+  display: grid;\
+  grid-template-columns: repeat(3, 1fr);\
+  gap: 24px;\
+  margin-bottom: 60px;\
+}\
+.work-card {\
+  background: " + CONFIG.colorBgCard + ";\
+  border-radius: 4px;\
+  overflow: hidden;\
+  cursor: pointer;\
+  transition: transform 0.35s cubic-bezier(.25,.8,.25,1), box-shadow 0.35s cubic-bezier(.25,.8,.25,1);\
+  will-change: transform;\
+  outline: none;\
+}\
+.work-card:hover {\
+  transform: translateY(-6px);\
+  box-shadow: 0 20px 48px rgba(0,0,0,0.55);\
+  background: " + CONFIG.colorBgCardHover + ";\
+}\
+.work-card:focus-visible {\
+  box-shadow: 0 0 0 3px " + CONFIG.colorAccent + ";\
+}\
+.work-img-wrap {\
+  position: relative;\
+  overflow: hidden;\
+  aspect-ratio: 4 / 3;\
+}\
+.work-img-wrap img {\
+  width: 100%;\
+  height: 100%;\
+  object-fit: cover;\
+  display: block;\
+  transition: transform 0.55s cubic-bezier(.25,.8,.25,1);\
+}\
+.work-card:hover .work-img-wrap img {\
+  transform: scale(1.06);\
+}\
+.work-img-overlay {\
+  position: absolute;\
+  inset: 0;\
+  background: " + CONFIG.colorOverlay + ";\
+  opacity: 0;\
+  transition: opacity 0.35s ease;\
+}\
+.work-card:hover .work-img-overlay {\
+  opacity: 1;\
+}\
+.work-body {\
+  padding: 22px 24px 26px;\
+}\
+.work-tag {\
+  display: inline-block;\
+  font-family: '" + CONFIG.fontBody + "', sans-serif;\
+  font-size: 10px;\
+  font-weight: 600;\
+  letter-spacing: 1.5px;\
+  text-transform: uppercase;\
+  color: " + CONFIG.colorTextTag + ";\
+  background: " + CONFIG.colorTagBg + ";\
+  border: 1px solid " + CONFIG.colorTagBorder + ";\
+  border-radius: 2px;\
+  padding: 4px 10px;\
+  margin-bottom: 14px;\
+}\
+.work-title {\
+  font-family: '" + CONFIG.fontHeading + "', serif;\
+  font-size: 22px;\
+  font-weight: 400;\
+  color: " + CONFIG.colorTextPrimary + ";\
+  margin: 0 0 14px;\
+  line-height: 1.3;\
+  transition: color 0.25s ease;\
+}\
+.work-card:hover .work-title {\
+  color: " + CONFIG.colorAccent + ";\
+}\
+.work-meta {\
+  display: flex;\
+  gap: 20px;\
+  border-top: 1px solid rgba(255,255,255,0.07);\
+  padding-top: 14px;\
+  margin-top: 4px;\
+}\
+.work-meta-item {\
+  font-family: '" + CONFIG.fontBody + "', sans-serif;\
+  font-size: 12px;\
+  color: " + CONFIG.colorTextSecondary + ";\
+  letter-spacing: 0.3px;\
+}\
+.work-meta-item strong {\
+  display: block;\
+  font-size: 15px;\
+  color: " + CONFIG.colorTextPrimary + ";\
+  font-weight: 500;\
+  margin-bottom: 2px;\
+}\
+.work-price {\
+  margin-top: 14px;\
+  padding-top: 14px;\
+  border-top: 1px solid rgba(255,255,255,0.07);\
+  display: flex;\
+  align-items: baseline;\
+  gap: 8px;\
+}\
+.work-price-label {\
+  font-family: '" + CONFIG.fontBody + "', sans-serif;\
+  font-size: 11px;\
+  letter-spacing: 1px;\
+  text-transform: uppercase;\
+  color: " + CONFIG.colorTextSecondary + ";\
+}\
+.work-price-value {\
+  font-family: '" + CONFIG.fontHeading + "', serif;\
+  font-size: 22px;\
+  font-weight: 400;\
+  color: " + CONFIG.colorAccent + ";\
+  letter-spacing: 0.5px;\
+}\
+.works-cta-wrap {\
+  text-align: center;\
+}\
+.works-cta {\
+  display: inline-block;\
+  font-family: '" + CONFIG.fontBody + "', sans-serif !important;\
+  font-size: 13px !important;\
+  font-weight: 600 !important;\
+  letter-spacing: 1.5px !important;\
+  text-transform: uppercase !important;\
+  color: " + CONFIG.colorBtnText + " !important;\
+  background: " + CONFIG.colorBtnBg + ";\
+  border: 1.5px solid " + CONFIG.colorBtnBorder + ";\
+  padding: 16px 44px;\
+  text-decoration: none !important;\
+  border-radius: 2px;\
+  transition: background 0.3s ease, color 0.3s ease;\
+  cursor: pointer;\
+}\
+.works-cta:hover {\
+  background: " + CONFIG.colorBtnHoverBg + " !important;\
+  color: " + CONFIG.colorBtnHoverText + " !important;\
+}\
+@media (max-width: 1024px) {\
+  .works-grid {\
+    grid-template-columns: repeat(2, 1fr);\
+  }\
+}\
+@media (max-width: 600px) {\
+  #our-works-block {\
+    padding: 70px 16px 80px;\
+  }\
+  .works-grid {\
+    grid-template-columns: 1fr;\
+    gap: 18px;\
+  }\
+  .works-header {\
+    margin-bottom: 44px;\
+  }\
+  .work-body {\
+    padding: 18px 18px 20px;\
+  }\
+}\
+@media (prefers-reduced-motion: reduce) {\
+  .work-card, .work-img-wrap img, .work-img-overlay, .work-title, .works-cta {\
+    transition: none !important;\
+  }\
+  .work-card:hover {\
+    transform: none;\
+  }\
+  .work-card:hover .work-img-wrap img {\
+    transform: none;\
+  }\
+}";
+    var st = document.createElement("style");
+    st.id = styleId;
+    st.innerHTML = css;
+    document.head.appendChild(st);
+  }
+ 
+  var hl = CONFIG.headingLevel || "h2";
+  var headingWord = CONFIG.heading.split(" ")[0];
+  var headingRest = CONFIG.heading.split(" ").slice(1).join(" ");
+  if (!headingRest) { headingWord = ""; headingRest = CONFIG.heading; }
+ 
+  var cardsHtml = "";
+  for (var i = 0; i < CONFIG.projects.length; i++) {
+    var p = CONFIG.projects[i];
+    cardsHtml += "\
+<article class='work-card' tabindex='0' role='article' aria-label='" + p.title + "'>\
+  <div class='work-img-wrap'>\
+    <img src='" + p.img + "' alt='" + p.alt + "' loading='lazy' decoding='async'/>\
+    <div class='work-img-overlay' aria-hidden='true'></div>\
+  </div>\
+  <div class='work-body'>\
+    <span class='work-tag'>" + p.tag + "</span>\
+    <h3 class='work-title'>" + p.title + "</h3>\
+    <div class='work-meta'>\
+      <div class='work-meta-item'><strong>" + p.area + "</strong>Площа</div>\
+      <div class='work-meta-item'><strong>" + p.duration + "</strong>Термін</div>\
+    </div>\
+    <div class='work-price'>\
+      <span class='work-price-label'>Вартість</span>\
+      <span class='work-price-value'>" + p.price + "</span>\
+    </div>\
+  </div>\
+</article>";
+  }
+ 
+  root.innerHTML = "\
+<div class='works-inner'>\
+  <header class='works-header'>\
+    <span class='works-eyebrow'>" + CONFIG.eyebrow + "</span>\
+    <" + hl + " class='works-heading'>\
+      <span>" + headingWord + "</span>" + (headingRest ? " " + headingRest : "") + "\
+    </" + hl + ">\
+    <p class='works-subheading'>" + CONFIG.subheading + "</p>\
+  </header>\
+  <div class='works-grid'>" + cardsHtml + "</div>\
+  <div class='works-cta-wrap'>\
+    <a href='" + CONFIG.ctaUrl + "' class='works-cta'>" + CONFIG.ctaText + "</a>\
+  </div>\
+</div>";
+ 
+  (function() {
+    var cards = root.querySelectorAll(".work-card");
+    var header = root.querySelector(".works-header");
+    var cta = root.querySelector(".works-cta-wrap");
+ 
+    var fadeEls = [header, cta];
+    for (var j = 0; j < cards.length; j++) fadeEls.push(cards[j]);
+ 
+    for (var k = 0; k < fadeEls.length; k++) {
+      if (!fadeEls[k]) continue;
+      fadeEls[k].style.opacity = "0";
+      fadeEls[k].style.transform = "translateY(28px)";
+      fadeEls[k].style.transition = "opacity 0.65s ease, transform 0.65s ease";
+    }
+ 
+    if (!("IntersectionObserver" in window)) {
+      for (var m = 0; m < fadeEls.length; m++) {
+        if (!fadeEls[m]) continue;
+        fadeEls[m].style.opacity = "1";
+        fadeEls[m].style.transform = "none";
+      }
+      return;
+    }
+ 
+    var delay = 0;
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        var d = parseInt(el.getAttribute("data-delay") || "0");
+        setTimeout(function() {
+          el.style.opacity = "1";
+          el.style.transform = "translateY(0)";
+        }, d);
+        observer.unobserve(el);
+      });
+    }, { threshold: 0.12 });
+ 
+    for (var n = 0; n < fadeEls.length; n++) {
+      if (!fadeEls[n]) continue;
+      fadeEls[n].setAttribute("data-delay", String(delay));
+      observer.observe(fadeEls[n]);
+      delay += 90;
+    }
+  })();
+ 
+})();
+</script>
+
+<section id="reno-adv">
+ 
+<style id="reno-adv-fonts"></style>
+ 
+<style>
+/* ===================== RESET ===================== */
+#reno-adv *,
+#reno-adv *::before,
+#reno-adv *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+ 
+/* ===================== SECTION ===================== */
+#reno-adv {
+  width: 100%;
+  padding: 100px 0 110px;
+}
+ 
+/* ===================== INNER ===================== */
+#reno-adv .ra-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+ 
+/* ===================== HEADER ROW ===================== */
+#reno-adv .ra-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: end;
+  margin-bottom: 72px;
+}
+ 
+#reno-adv .ra-eyebrow {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+ 
+#reno-adv .ra-heading {
+  font-size: clamp(28px, 3.8vw, 52px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+ 
+#reno-adv .ra-lead {
+  font-size: clamp(14px, 1.4vw, 17px);
+  line-height: 1.7;
+  max-width: 440px;
+  align-self: end;
+}
+ 
+/* ===================== STAT ROW ===================== */
+#reno-adv .ra-stats {
+  display: flex;
+  gap: 48px;
+  margin-bottom: 64px;
+  padding-bottom: 64px;
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+}
+ 
+#reno-adv .ra-stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+ 
+#reno-adv .ra-stat-num {
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+ 
+#reno-adv .ra-stat-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+ 
+/* ===================== ADVANTAGES LIST ===================== */
+#reno-adv .ra-list {
+  list-style: none;
+}
+ 
+#reno-adv .ra-item {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 40px;
+  align-items: start;
+  padding: 36px 0;
+  border-top-width: 1px;
+  border-top-style: solid;
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+ 
+#reno-adv .ra-item.ra-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+ 
+#reno-adv .ra-item:last-child {
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+}
+ 
+/* Left: keyword */
+#reno-adv .ra-kw {
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  padding-top: 3px;
+}
+ 
+/* Right: description */
+#reno-adv .ra-desc {
+  font-size: clamp(14px, 1.3vw, 16px);
+  line-height: 1.72;
+}
+ 
+/* ===================== HOVER LINE ===================== */
+#reno-adv .ra-item {
+  position: relative;
+}
+ 
+#reno-adv .ra-item::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  height: 2px;
+  width: 0;
+  transition: width 0.4s ease;
+}
+ 
+#reno-adv .ra-item:hover::before {
+  width: 80px;
+}
+ 
+/* ===================== REDUCED MOTION ===================== */
+@media (prefers-reduced-motion: reduce) {
+  #reno-adv .ra-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  #reno-adv .ra-item::before {
+    transition: none !important;
+  }
+}
+ 
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 860px) {
+  #reno-adv .ra-header {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 48px;
+  }
+  #reno-adv .ra-lead {
+    max-width: 100%;
+  }
+  #reno-adv .ra-stats {
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  #reno-adv .ra-item {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 28px 0;
+  }
+}
+ 
+@media (max-width: 560px) {
+  #reno-adv {
+    padding: 72px 0 80px;
+  }
+  #reno-adv .ra-inner {
+    padding: 0 20px;
+  }
+  #reno-adv .ra-stats {
+    gap: 24px;
+  }
+}
+</style>
+ 
+<div class="ra-inner">
+ 
+  <!-- Шапка блоку -->
+  <div class="ra-header" id="raHeader">
+    <div>
+      <span class="ra-eyebrow" id="raEyebrow"></span>
+      <h2 class="ra-heading" id="raHeading"></h2>
+    </div>
+    <p class="ra-lead" id="raLead"></p>
+  </div>
+ 
+  <!-- Статистика -->
+  <div class="ra-stats" id="raStats"></div>
+ 
+  <!-- Список переваг -->
+  <ul class="ra-list" id="raList" role="list"></ul>
+ 
+</div>
+ 
+<script>
+(function () {
+ 
+  /* ========================================================
+     CONFIG — ЗМІНЮЙТЕ ТІЛЬКИ ТУТ
+     ======================================================== */
+  var CONFIG = {
+ 
+    /* --- ЗАГОЛОВОК БЛОКУ --- */
+    headingLevel: "h2",            /* ЗМІНИТИ: "h2" — це не перший блок сторiнки */
+    eyebrow:   "Чому обирають нас",       /* ЗМІНИТИ: рядок над заголовком */
+    heading:   "Ремонт без нервiв — вiд ескiзу до ключiв",  /* ЗМІНИТИ: заголовок блоку */
+    lead:      "Ми беремо на себе весь процес: проект, матерiали, бригади та контроль якостi. Вашi завдання — погодити фiнальний результат.",  /* ЗМІНИТИ: текст справа */
+ 
+    /* --- СТАТИСТИКА (3 цифри) --- */
+    stats: [
+      { num: "10",  suffix: "+",  label: "рокiв на ринку" },   /* ЗМІНИТИ */
+      { num: "340", suffix: "",   label: "об'єктiв здано" },   /* ЗМІНИТИ */
+      { num: "98",  suffix: "%",  label: "клiєнтiв повертаються" }  /* ЗМІНИТИ */
+    ],
+ 
+    /* --- ПЕРЕВАГИ (можна додавати/прибирати об'єкти) --- */
+    advantages: [
+      {
+        keyword: "Фiксована цiна",          /* ЗМІНИТИ: коротке ключове слово */
+        desc:    "Пiдписуємо договiр з повним кошторисом до старту робiт. Жодних доплат у процесi — цiна змiнюється тiльки якщо ви самi змiнюєте обсяг."  /* ЗМІНИТИ: опис */
+      },
+      {
+        keyword: "Власнi бригади",
+        desc:    "Не субпiдряд — наш штатний персонал. Кожен майстер пройшов атестацiю, а на об'єктi завжди є технагляд."
+      },
+      {
+        keyword: "Строки в договорi",
+        desc:    "Дата завершення прописана документально. При простроченнi з нашої вини — штрафнi санкцiї на нашу адресу."
+      },
+      {
+        keyword: "3D-проект у подарунок",
+        desc:    "Перед початком робiт ви бачите фiнальний результат у деталях. Вносьте правки ще на паперi, а не пiсля укладання плитки."
+      },
+      {
+        keyword: "Гарантiя 2 роки",
+        desc:    "Письмова гарантiя на всi види робiт. Прийдемо i усунемо безкоштовно, якщо щось пiшло не так — незалежно вiд причини."
+      }
+    ],
+ 
+    /* --- КОЛЬОРИ --- */
+    colorBg:          "#f7f4ee",       /* ЗМІНИТИ: фон секцiї */
+    colorEyebrow:     "#c49c61",       /* ЗМІНИТИ: колiр eyebrow-рядка */
+    colorHeading:     "#151210",       /* ЗМІНИТИ: колiр заголовку */
+    colorLead:        "#4a4540",       /* ЗМІНИТИ: колiр lead-тексту */
+    colorStatNum:     "#151210",       /* ЗМІНИТИ: колiр цифр статистики */
+    colorStatLabel:   "#4a4540",       /* ЗМІНИТИ: колiр пiдписiв статистики */
+    colorStatAccent:  "#c49c61",       /* ЗМІНИТИ: колiр суфiксу цифри (+, %) */
+    colorDivider:     "rgba(21,18,16,0.12)",  /* ЗМІНИТИ: колiр горизонтальних лiнiй */
+    colorKeyword:     "#151210",       /* ЗМІНИТИ: колiр ключового слова переваги */
+    colorDesc:        "#4a4540",       /* ЗМІНИТИ: колiр опису переваги */
+    colorHoverLine:   "#c49c61",       /* ЗМІНИТИ: колiр акцентної лiнiї при наведеннi */
+ 
+    /* --- ШРИФТИ (Google Fonts) --- */
+    fontHeading:    "Cormorant Garamond",  /* ЗМІНИТИ: шрифт заголовкiв */
+    fontBody:       "Inter",              /* ЗМІНИТИ: шрифт тексту */
+    fontHeadingUrl: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap",  /* ЗМІНИТИ */
+    fontBodyUrl:    "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"            /* ЗМІНИТИ */
+  };
+  /* ========================================================
+     КІНЕЦЬ CONFIG
+     ======================================================== */
+ 
+ 
+  /* --- Шрифти --- */
+  var fontStyle = document.getElementById('reno-adv-fonts');
+  fontStyle.textContent =
+    '@import url("' + CONFIG.fontHeadingUrl + '");\n' +
+    '@import url("' + CONFIG.fontBodyUrl + '");';
+ 
+  var fH = '"' + CONFIG.fontHeading + '", serif';
+  var fB = '"' + CONFIG.fontBody + '", sans-serif';
+ 
+  /* --- Секція фон --- */
+  var section = document.getElementById('reno-adv');
+  section.style.backgroundColor = CONFIG.colorBg;
+ 
+  /* --- Eyebrow --- */
+  var eyebrow = document.getElementById('raEyebrow');
+  eyebrow.textContent    = CONFIG.eyebrow;
+  eyebrow.style.color    = CONFIG.colorEyebrow;
+  eyebrow.style.fontFamily = fB;
+ 
+  /* --- Heading (замінюємо тег якщо потрібно) --- */
+  var headingEl = document.getElementById('raHeading');
+  var tag = (CONFIG.headingLevel || 'h2').toLowerCase();
+  if (headingEl.tagName.toLowerCase() !== tag) {
+    var newH = document.createElement(tag);
+    newH.className = headingEl.className;
+    newH.id = headingEl.id;
+    headingEl.parentNode.replaceChild(newH, headingEl);
+    headingEl = newH;
+  }
+  headingEl.textContent    = CONFIG.heading;
+  headingEl.style.color    = CONFIG.colorHeading;
+  headingEl.style.fontFamily = fH;
+ 
+  /* --- Lead --- */
+  var lead = document.getElementById('raLead');
+  lead.textContent    = CONFIG.lead;
+  lead.style.color    = CONFIG.colorLead;
+  lead.style.fontFamily = fB;
+ 
+  /* --- Статистика --- */
+  var statsWrap = document.getElementById('raStats');
+  statsWrap.style.borderBottomColor = CONFIG.colorDivider;
+ 
+  CONFIG.stats.forEach(function (s) {
+    var item  = document.createElement('div');
+    item.className = 'ra-stat-item';
+ 
+    var num   = document.createElement('div');
+    num.className = 'ra-stat-num';
+    num.style.fontFamily = fH;
+    num.style.color      = CONFIG.colorStatNum;
+    num.innerHTML = s.num +
+      (s.suffix ? '<span style="color:' + CONFIG.colorStatAccent + '">' + s.suffix + '</span>' : '');
+ 
+    var lbl  = document.createElement('div');
+    lbl.className  = 'ra-stat-label';
+    lbl.textContent = s.label;
+    lbl.style.fontFamily = fB;
+    lbl.style.color      = CONFIG.colorStatLabel;
+ 
+    item.appendChild(num);
+    item.appendChild(lbl);
+    statsWrap.appendChild(item);
+  });
+ 
+  /* --- Список переваг --- */
+  var list = document.getElementById('raList');
+ 
+  /* Додаємо CSS для кольору hover-лiнiї через псевдоелемент */
+  var hoverStyle = document.createElement('style');
+  hoverStyle.textContent =
+    '#reno-adv .ra-item::before { background: ' + CONFIG.colorHoverLine + '; }' +
+    '#reno-adv .ra-item { border-top-color: ' + CONFIG.colorDivider + '; }' +
+    '#reno-adv .ra-item:last-child { border-bottom-color: ' + CONFIG.colorDivider + '; }';
+  document.head.appendChild(hoverStyle);
+ 
+  CONFIG.advantages.forEach(function (adv, i) {
+    var li = document.createElement('li');
+    li.className = 'ra-item';
+    li.style.transitionDelay = (i * 0.09) + 's';
+ 
+    var kw = document.createElement('div');
+    kw.className   = 'ra-kw';
+    kw.textContent = adv.keyword;
+    kw.style.color      = CONFIG.colorKeyword;
+    kw.style.fontFamily = fH;
+ 
+    var desc = document.createElement('p');
+    desc.className   = 'ra-desc';
+    desc.textContent = adv.desc;
+    desc.style.color      = CONFIG.colorDesc;
+    desc.style.fontFamily = fB;
+ 
+    li.appendChild(kw);
+    li.appendChild(desc);
+    list.appendChild(li);
+  });
+ 
+  /* --- Intersection Observer (scroll reveal) --- */
+  if ('IntersectionObserver' in window) {
+    var items = list.querySelectorAll('.ra-item');
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('ra-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+ 
+    items.forEach(function (el) { observer.observe(el); });
+  } else {
+    /* Fallback для старих браузерів */
+    list.querySelectorAll('.ra-item').forEach(function (el) {
+      el.classList.add('ra-visible');
+    });
+  }
+ 
+})();
+</script>
+ 
+</section>
+
+<section id="reno-cta1">
+
+<style id="reno-cta1-fonts"></style>
+
+<style>
+#reno-cta1 *,
+#reno-cta1 *::before,
+#reno-cta1 *::after{box-sizing:border-box;margin:0;padding:0;}
+
+#reno-cta1{width:100%;padding:64px 20px;}
+
+#reno-cta1 .c1-inner{max-width:1120px;margin:0 auto;padding:48px 56px;border-radius:6px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;opacity:0;transform:translateY(20px);transition:opacity 0.6s ease, transform 0.6s ease;}
+
+#reno-cta1 .c1-inner.c1-visible{opacity:1;transform:translateY(0);}
+
+#reno-cta1 .c1-text{flex:1;min-width:260px;}
+
+#reno-cta1 .c1-eyebrow{display:inline-block;font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:12px;}
+
+#reno-cta1 .c1-heading{font-size:clamp(22px,2.6vw,32px);font-weight:700;line-height:1.25;letter-spacing:-0.01em;}
+
+#reno-cta1 .c1-btn{display:inline-block;padding:16px 36px;font-size:14px;font-weight:600;letter-spacing:0.04em;text-decoration:none !important;border-radius:3px;border:2px solid transparent;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:transform 0.22s ease, box-shadow 0.22s ease;}
+
+#reno-cta1 .c1-btn:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,0.22);}
+
+@media (max-width:640px){
+  #reno-cta1 .c1-inner{padding:36px 28px;flex-direction:column;align-items:flex-start;text-align:left;}
+  #reno-cta1 .c1-btn{width:100%;text-align:center;}
+}
+
+@media (prefers-reduced-motion:reduce){
+  #reno-cta1 .c1-inner{transition:none !important;opacity:1 !important;transform:none !important;}
+  #reno-cta1 .c1-btn{transition:none !important;}
+}
+</style>
+
+<div class="c1-inner" id="c1Inner">
+  <div class="c1-text">
+    <span class="c1-eyebrow" id="c1Eyebrow"></span>
+    <h3 class="c1-heading" id="c1Heading"></h3>
+  </div>
+  <a class="c1-btn" id="c1Btn"></a>
+</div>
+
+<script>
+(function(){
+
+  /* ========================================================
+     CONFIG — ЗМІНЮЙТЕ ТІЛЬКИ ТУТ
+     ======================================================== */
+  var CONFIG = {
+    eyebrow: "Готові почати?",                                     /* ЗМІНИТИ */
+    heading: "Отримайте безкоштовний прорахунок вартості вашого ремонту вже сьогодні", /* ЗМІНИТИ */
+    btnText: "Розрахувати вартiсть",                                /* ЗМІНИТИ */
+    btnHref: "#popup:myform",                                       /* НЕ МІНЯТИ — відкриває поп-ап */
+
+    colorBg:         "#151210",           /* ЗМІНИТИ: фон картки */
+    colorEyebrow:    "#c49c61",           /* ЗМІНИТИ */
+    colorHeading:    "#f5f0e8",           /* ЗМІНИТИ */
+    colorSectionBg:  "#f7f4ee",           /* ЗМІНИТИ: фон навколо картки (стик із сусідніми блоками) */
+    colorBtnBg:      "#c49c61",           /* ЗМІНИТИ */
+    colorBtnText:    "#0f0d0b",           /* ЗМІНИТИ */
+    colorBtnBorder:  "#c49c61",           /* ЗМІНИТИ */
+
+    fontHeading:    "Cormorant Garamond",
+    fontBody:       "Inter",
+    fontHeadingUrl: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap",
+    fontBodyUrl:    "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+  };
+  /* ======================================================== */
+
+  var fontStyle = document.getElementById('reno-cta1-fonts');
+  fontStyle.textContent =
+    '@import url("' + CONFIG.fontHeadingUrl + '");\n' +
+    '@import url("' + CONFIG.fontBodyUrl + '");';
+  var fH = '"' + CONFIG.fontHeading + '", serif';
+  var fB = '"' + CONFIG.fontBody + '", sans-serif';
+
+  var section = document.getElementById('reno-cta1');
+  section.style.backgroundColor = CONFIG.colorSectionBg;
+
+  var inner = document.getElementById('c1Inner');
+  inner.style.backgroundColor = CONFIG.colorBg;
+
+  var eyebrow = document.getElementById('c1Eyebrow');
+  eyebrow.textContent = CONFIG.eyebrow;
+  eyebrow.style.color = CONFIG.colorEyebrow;
+  eyebrow.style.fontFamily = fB;
+
+  var heading = document.getElementById('c1Heading');
+  heading.textContent = CONFIG.heading;
+  heading.style.color = CONFIG.colorHeading;
+  heading.style.fontFamily = fH;
+
+  var btn = document.getElementById('c1Btn');
+  btn.textContent = CONFIG.btnText;
+  btn.href = CONFIG.btnHref;
+  btn.style.background = CONFIG.colorBtnBg;
+  btn.style.borderColor = CONFIG.colorBtnBorder;
+  btn.style.setProperty('color', CONFIG.colorBtnText, 'important');
+  btn.style.fontFamily = fB;
+
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function(entries){
+      if (entries[0].isIntersecting) { inner.classList.add('c1-visible'); obs.disconnect(); }
+    }, { threshold: 0.2 });
+    obs.observe(inner);
+  } else {
+    inner.classList.add('c1-visible');
+  }
+
+})();
+</script>
+
+</section>
+<section id="stages-block" aria-label="Етапи роботи">
+  <div id="stages-root"></div>
+</section>
+ 
+<script>
+/* ============================================================
+   CONFIG — тут змінюєш усе
+   ============================================================ */
+var CONFIG_STAGES = {
+ 
+  /* --- ШРИФТИ --- */
+  fontHeading: "Cormorant Garamond",         /* ЗМІНИТИ — шрифт заголовків */
+  fontBody: "Montserrat",                    /* ЗМІНИТИ — шрифт тексту і кнопок */
+  fontHeadingUrl: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&display=swap", /* ЗМІНИТИ */
+  fontBodyUrl: "https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap",        /* ЗМІНИТИ */
+ 
+  /* --- SEO --- */
+  headingLevel: "h2",                        /* ЗМІНИТИ на h1 якщо блок перший на сторінці */
+ 
+  /* --- ТЕКСТИ ШАПКИ --- */
+  eyebrow: "ЯК МИ ПРАЦЮЄМО",                /* ЗМІНИТИ — надпис над заголовком */
+  heading: "Етапи роботи",                   /* ЗМІНИТИ — перше слово підсвічується акцентом */
+  subheading: "Прозорий процес від першого дзвінка до здачі об'єкта. Ви знаєте що відбувається на кожному кроці.", /* ЗМІНИТИ */
+ 
+  /* --- КАРТКИ ЕТАПІВ --- */
+  stages: [
+    {
+      number: "01",                          /* ЗМІНИТИ — номер етапу */
+      title: "Консультація",                 /* ЗМІНИТИ — назва етапу */
+      text: "Безкоштовний виїзд на об'єкт. Обговорюємо ваші побажання, вимірюємо приміщення і відповідаємо на всі запитання.", /* ЗМІНИТИ */
+      duration: "1 день"                     /* ЗМІНИТИ — тривалість етапу */
+    },
+    {
+      number: "02",                          /* ЗМІНИТИ */
+      title: "Дизайн-проєкт",               /* ЗМІНИТИ */
+      text: "Розробляємо планування, добираємо матеріали і оздоблення. Ви погоджуєте кожне рішення до початку робіт.", /* ЗМІНИТИ */
+      duration: "7-14 днів"                  /* ЗМІНИТИ */
+    },
+    {
+      number: "03",                          /* ЗМІНИТИ */
+      title: "Кошторис і договір",           /* ЗМІНИТИ */
+      text: "Фіксована ціна у договорі. Повний перелік матеріалів і робіт — без прихованих доплат у процесі.", /* ЗМІНИТИ */
+      duration: "2 дні"                      /* ЗМІНИТИ */
+    },
+    {
+      number: "04",                          /* ЗМІНИТИ */
+      title: "Ремонтні роботи",             /* ЗМІНИТИ */
+      text: "Власні бригади виконують всі роботи. Щотижневий звіт з фотофіксацією. Ви контролюєте хід онлайн.", /* ЗМІНИТИ */
+      duration: "за графіком"                /* ЗМІНИТИ */
+    },
+    {
+      number: "05",                          /* ЗМІНИТИ */
+      title: "Контроль якості",             /* ЗМІНИТИ */
+      text: "Технагляд на кожному етапі. Перевіряємо геометрію, оздоблення та інженерні мережі до фінального шару.", /* ЗМІНИТИ */
+      duration: "весь час"                   /* ЗМІНИТИ */
+    },
+    {
+      number: "06",                          /* ЗМІНИТИ */
+      title: "Здача об'єкта",               /* ЗМІНИТИ */
+      text: "Приймаємо роботи разом з вами. Підписуємо акт виконаних робіт і передаємо гарантійний паспорт на 2 роки.", /* ЗМІНИТИ */
+      duration: "1 день"                     /* ЗМІНИТИ */
+    }
+  ],
+ 
+  /* --- КНОПКА --- */
+  ctaText: "Розпочати проєкт",              /* ЗМІНИТИ */
+  ctaUrl: "#popup:myform",                       /* ЗМІНИТИ */
+ 
+  /* --- КОЛЬОРИ (світла тема як на скріншоті) --- */
+  colorBg: "#f7f4ee",                        /* ЗМІНИТИ — фон секції (кремовий) */
+  colorBgCard: "#EDEAE0",                    /* ЗМІНИТИ — фон картки у спокої */
+  colorBgCardHover: "#E4DFD3",              /* ЗМІНИТИ — фон картки при наведенні */
+  colorAccent: "#C9A96E",                    /* ЗМІНИТИ — золотий акцент */
+  colorAccentLight: "rgba(201,169,110,0.15)", /* ЗМІНИТИ — світлий фон номера */
+  colorTextPrimary: "#1A1A1A",               /* ЗМІНИТИ — основний темний текст */
+  colorTextSecondary: "#6B6560",             /* ЗМІНИТИ — другорядний текст */
+  colorNumber: "#C9A96E",                    /* ЗМІНИТИ — колір великого номера */
+  colorDivider: "rgba(26,26,26,0.1)",        /* ЗМІНИТИ — лінія між секціями */
+  colorCardBorder: "rgba(26,26,26,0.07)",    /* ЗМІНИТИ — рамка картки */
+  colorCardBorderHover: "rgba(201,169,110,0.5)", /* ЗМІНИТИ — рамка картки при наведенні */
+  colorDuration: "#C9A96E",                  /* ЗМІНИТИ — колір тривалості */
+  colorDurationBg: "rgba(201,169,110,0.12)", /* ЗМІНИТИ — фон бейджа тривалості */
+  colorBtnBg: "#1A1A1A",                     /* ЗМІНИТИ — фон кнопки */
+  colorBtnText: "#F5F0E8",                   /* ЗМІНИТИ — текст кнопки */
+  colorBtnBorder: "#1A1A1A",                 /* ЗМІНИТИ — рамка кнопки */
+  colorBtnHoverBg: "transparent",            /* ЗМІНИТИ — фон кнопки при наведенні */
+  colorBtnHoverText: "#1A1A1A",              /* ЗМІНИТИ — текст кнопки при наведенні */
+  colorConnector: "rgba(201,169,110,0.35)"   /* ЗМІНИТИ — лінія-з'єднувач між картками */
+};
+/* ============================================================
+   КІНЕЦЬ CONFIG
+   ============================================================ */
+ 
+ 
+/* --- Шрифти --- */
+(function() {
+  var id = "stages-fonts-style";
+  if (!document.getElementById(id)) {
+    var s = document.createElement("style");
+    s.id = id;
+    s.innerHTML =
+      "@import url('" + CONFIG_STAGES.fontHeadingUrl + "');\n" +
+      "@import url('" + CONFIG_STAGES.fontBodyUrl + "');";
+    document.head.appendChild(s);
+  }
+})();
+ 
+/* --- Рендер --- */
+(function() {
+  var C = CONFIG_STAGES;
+  var root = document.getElementById("stages-root");
+  if (!root) return;
+ 
+  /* --- CSS --- */
+  var styleId = "stages-block-style";
+  if (!document.getElementById(styleId)) {
+    var css = "\
+#stages-block {\
+  background: " + C.colorBg + ";\
+  border-top: 1px solid " + C.colorDivider + ";\
+  padding: 0;\
+}\
+.st-inner {\
+  max-width: 1200px;\
+  margin: 0 auto;\
+  padding: 100px 20px 110px;\
+}\
+.st-header {\
+  display: grid;\
+  grid-template-columns: 1fr 1fr;\
+  gap: 60px;\
+  align-items: end;\
+  margin-bottom: 72px;\
+}\
+.st-eyebrow {\
+  font-family: '" + C.fontBody + "', sans-serif;\
+  font-size: 11px;\
+  letter-spacing: 3px;\
+  color: " + C.colorAccent + ";\
+  text-transform: uppercase;\
+  display: block;\
+  margin-bottom: 18px;\
+}\
+.st-heading {\
+  font-family: '" + C.fontHeading + "', serif;\
+  font-size: clamp(36px, 4.5vw, 58px);\
+  font-weight: 400;\
+  color: " + C.colorTextPrimary + ";\
+  margin: 0;\
+  line-height: 1.1;\
+}\
+.st-heading span {\
+  color: " + C.colorAccent + ";\
+}\
+.st-subheading {\
+  font-family: '" + C.fontBody + "', sans-serif;\
+  font-size: 16px;\
+  line-height: 1.8;\
+  color: " + C.colorTextSecondary + ";\
+  margin: 0 0 32px;\
+  align-self: end;\
+}\
+.st-cta {\
+  display: inline-block;\
+  font-family: '" + C.fontBody + "', sans-serif !important;\
+  font-size: 13px !important;\
+  font-weight: 600 !important;\
+  letter-spacing: 1.5px !important;\
+  text-transform: uppercase !important;\
+  color: " + C.colorBtnText + " !important;\
+  background: " + C.colorBtnBg + ";\
+  border: 1.5px solid " + C.colorBtnBorder + ";\
+  padding: 15px 40px;\
+  text-decoration: none !important;\
+  border-radius: 2px;\
+  transition: background 0.3s ease, color 0.3s ease;\
+  cursor: pointer;\
+}\
+.st-cta:hover {\
+  background: " + C.colorBtnHoverBg + " !important;\
+  color: " + C.colorBtnHoverText + " !important;\
+}\
+.st-grid {\
+  display: grid;\
+  grid-template-columns: repeat(3, 1fr);\
+  gap: 2px;\
+  position: relative;\
+}\
+.st-card {\
+  background: " + C.colorBgCard + ";\
+  border: 1px solid " + C.colorCardBorder + ";\
+  padding: 36px 32px 36px;\
+  position: relative;\
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;\
+  cursor: default;\
+}\
+.st-card:hover {\
+  background: " + C.colorBgCardHover + ";\
+  border-color: " + C.colorCardBorderHover + ";\
+  transform: translateY(-4px);\
+  z-index: 1;\
+}\
+.st-card-top {\
+  display: flex;\
+  align-items: flex-start;\
+  justify-content: space-between;\
+  margin-bottom: 20px;\
+}\
+.st-number {\
+  font-family: '" + C.fontHeading + "', serif;\
+  font-size: 52px;\
+  font-weight: 400;\
+  color: " + C.colorNumber + ";\
+  line-height: 1;\
+  opacity: 0.35;\
+  transition: opacity 0.3s ease;\
+}\
+.st-card:hover .st-number {\
+  opacity: 0.7;\
+}\
+.st-duration {\
+  font-family: '" + C.fontBody + "', sans-serif;\
+  font-size: 10px;\
+  font-weight: 600;\
+  letter-spacing: 1px;\
+  text-transform: uppercase;\
+  color: " + C.colorDuration + ";\
+  background: " + C.colorDurationBg + ";\
+  padding: 5px 10px;\
+  border-radius: 2px;\
+  white-space: nowrap;\
+  margin-top: 8px;\
+}\
+.st-card-title {\
+  font-family: '" + C.fontHeading + "', serif;\
+  font-size: 24px;\
+  font-weight: 400;\
+  color: " + C.colorTextPrimary + ";\
+  margin: 0 0 12px;\
+  line-height: 1.2;\
+}\
+.st-card-line {\
+  width: 32px;\
+  height: 1px;\
+  background: " + C.colorAccent + ";\
+  margin-bottom: 16px;\
+  transition: width 0.3s ease;\
+}\
+.st-card:hover .st-card-line {\
+  width: 56px;\
+}\
+.st-card-text {\
+  font-family: '" + C.fontBody + "', sans-serif;\
+  font-size: 14px;\
+  line-height: 1.75;\
+  color: " + C.colorTextSecondary + ";\
+  margin: 0;\
+}\
+@media (max-width: 1024px) {\
+  .st-grid {\
+    grid-template-columns: repeat(2, 1fr);\
+  }\
+  .st-header {\
+    grid-template-columns: 1fr;\
+    gap: 24px;\
+    margin-bottom: 52px;\
+  }\
+}\
+@media (max-width: 600px) {\
+  #stages-block {\
+    padding: 0;\
+  }\
+  .st-inner {\
+    padding: 70px 16px 80px;\
+  }\
+  .st-grid {\
+    grid-template-columns: 1fr;\
+    gap: 2px;\
+  }\
+  .st-card {\
+    padding: 28px 22px;\
+  }\
+}\
+@media (prefers-reduced-motion: reduce) {\
+  .st-card, .st-card-line, .st-number, .st-cta {\
+    transition: none !important;\
+  }\
+  .st-card:hover {\
+    transform: none;\
+  }\
+}";
+    var st = document.createElement("style");
+    st.id = styleId;
+    st.innerHTML = css;
+    document.head.appendChild(st);
+  }
+ 
+  /* --- HTML --- */
+  var hl = C.headingLevel || "h2";
+  var words = C.heading.split(" ");
+  var firstWord = words[0];
+  var restWords = words.slice(1).join(" ");
+ 
+  var cardsHtml = "";
+  for (var i = 0; i < C.stages.length; i++) {
+    var s = C.stages[i];
+    cardsHtml +=
+      "<article class='st-card'>" +
+      "<div class='st-card-top'>" +
+      "<span class='st-number'>" + s.number + "</span>" +
+      "<span class='st-duration'>" + s.duration + "</span>" +
+      "</div>" +
+      "<h3 class='st-card-title'>" + s.title + "</h3>" +
+      "<div class='st-card-line' aria-hidden='true'></div>" +
+      "<p class='st-card-text'>" + s.text + "</p>" +
+      "</article>";
+  }
+ 
+  root.innerHTML =
+    "<div class='st-inner'>" +
+    "<div class='st-header'>" +
+ 
+    "<div class='st-header-left'>" +
+    "<span class='st-eyebrow'>" + C.eyebrow + "</span>" +
+    "<" + hl + " class='st-heading'><span>" + firstWord + "</span>" + (restWords ? " " + restWords : "") + "</" + hl + ">" +
+    "</div>" +
+ 
+    "<div class='st-header-right'>" +
+    "<p class='st-subheading'>" + C.subheading + "</p>" +
+    "<a href='" + C.ctaUrl + "' class='st-cta'>" + C.ctaText + "</a>" +
+    "</div>" +
+ 
+    "</div>" +
+    "<div class='st-grid'>" + cardsHtml + "</div>" +
+    "</div>";
+ 
+  /* --- Scroll-анімація --- */
+  (function() {
+    var cards = root.querySelectorAll(".st-card");
+    var headerLeft = root.querySelector(".st-header-left");
+    var headerRight = root.querySelector(".st-header-right");
+ 
+    var fadeEls = [];
+    if (headerLeft) fadeEls.push({ el: headerLeft, delay: 0 });
+    if (headerRight) fadeEls.push({ el: headerRight, delay: 120 });
+    for (var k = 0; k < cards.length; k++) {
+      fadeEls.push({ el: cards[k], delay: 80 + k * 80 });
+    }
+ 
+    fadeEls.forEach(function(item) {
+      item.el.style.opacity = "0";
+      item.el.style.transform = "translateY(22px)";
+      item.el.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+    });
+ 
+    if (!("IntersectionObserver" in window)) {
+      fadeEls.forEach(function(item) {
+        item.el.style.opacity = "1";
+        item.el.style.transform = "none";
+      });
+      return;
+    }
+ 
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        var delay = parseInt(el.getAttribute("data-anim-delay") || "0", 10);
+        setTimeout(function() {
+          el.style.opacity = "1";
+          el.style.transform = "translateY(0)";
+        }, delay);
+        observer.unobserve(el);
+      });
+    }, { threshold: 0.1 });
+ 
+    fadeEls.forEach(function(item) {
+      item.el.setAttribute("data-anim-delay", String(item.delay));
+      observer.observe(item.el);
+    });
+  })();
+ 
+})();
+</script>
+
+<section id="sb2" aria-label="Наші послуги">
+  <div id="sb2-inner">
+    <div id="sb2-header">
+      <p id="sb2-eyebrow"></p>
+      <div id="sb2-htag"></div>
+      <p id="sb2-sub"></p>
+    </div>
+    <div id="sb2-grid"></div>
+  </div>
+</section>
+
+<style>
+#sb2,#sb2 *,#sb2 *::before,#sb2 *::after{box-sizing:border-box !important;margin:0 !important;padding:0 !important;}
+#sb2{width:100% !important;display:block !important;}
+#sb2-inner{max-width:1160px !important;margin:0 auto !important;padding:100px 40px !important;}
+#sb2-header{width:100% !important;text-align:center !important;margin-bottom:64px !important;}
+#sb2-eyebrow{text-align:center !important;letter-spacing:0.2em !important;font-size:12px !important;text-transform:uppercase !important;margin-bottom:18px !important;display:block !important;}
+#sb2-htag h1,#sb2-htag h2{text-align:center !important;font-size:clamp(34px,4.5vw,58px) !important;line-height:1.1 !important;font-weight:400 !important;margin-bottom:22px !important;}
+#sb2-htag em{font-style:italic !important;}
+#sb2-sub{text-align:center !important;font-size:16px !important;line-height:1.7 !important;max-width:580px !important;margin:0 auto !important;display:block !important;}
+#sb2-grid{display:grid !important;grid-template-columns:repeat(3,1fr) !important;gap:24px !important;width:100% !important;}
+.sb2c{display:flex !important;flex-direction:column !important;overflow:hidden !important;border-radius:2px !important;transition:transform 0.4s ease,box-shadow 0.4s ease !important;}
+.sb2c:hover{transform:translateY(-5px) !important;box-shadow:0 24px 64px rgba(0,0,0,0.65) !important;}
+.sb2c-iw{position:relative !important;overflow:hidden !important;width:100% !important;aspect-ratio:16/10 !important;display:block !important;}
+.sb2c-img{width:100% !important;height:100% !important;object-fit:cover !important;display:block !important;transition:transform 0.8s ease,filter 0.8s ease !important;filter:brightness(0.65) !important;}
+.sb2c:hover .sb2c-img{transform:scale(1.06) !important;filter:brightness(0.45) !important;}
+.sb2c-iw::after{content:"" !important;position:absolute !important;bottom:0 !important;left:0 !important;width:0 !important;height:2px !important;transition:width 0.5s ease !important;}
+.sb2c:hover .sb2c-iw::after{width:100% !important;}
+.sb2c-body{display:flex !important;flex-direction:column !important;flex:1 !important;padding:26px 26px 28px !important;}
+.sb2c-title{font-size:26px !important;font-weight:400 !important;line-height:1.15 !important;margin-bottom:16px !important;padding-bottom:16px !important;}
+.sb2c-list{list-style:none !important;margin-bottom:26px !important;flex:1 !important;}
+.sb2c-list li{font-size:14px !important;line-height:1.55 !important;padding:9px 0 9px 20px !important;position:relative !important;border-bottom:1px solid rgba(255,255,255,0.07) !important;}
+.sb2c-list li:first-child{border-top:1px solid rgba(255,255,255,0.07) !important;}
+.sb2c-list li::before{content:"" !important;position:absolute !important;left:0 !important;top:50% !important;transform:translateY(-50%) !important;width:5px !important;height:5px !important;border-radius:50% !important;}
+.sb2c-btn{display:block !important;width:100% !important;padding:14px 20px !important;font-size:12px !important;letter-spacing:0.14em !important;text-transform:uppercase !important;text-decoration:none !important;border:1px solid !important;text-align:center !important;cursor:pointer !important;transition:background 0.3s ease,color 0.3s ease,letter-spacing 0.3s ease !important;margin-top:auto !important;}
+.sb2c-btn:hover{letter-spacing:0.2em !important;}
+
+/* fade-in анімація */
+.sb2-fade{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.sb2-fade.sb2-in{opacity:1 !important;transform:translateY(0) !important;}
+.sb2c.sb2-fade:nth-child(2){transition-delay:0.13s;}
+.sb2c.sb2-fade:nth-child(3){transition-delay:0.26s;}
+
+@media(max-width:860px){
+  #sb2-grid{grid-template-columns:1fr !important;max-width:440px !important;margin:0 auto !important;}
+  #sb2-inner{padding:70px 24px !important;}
+}
+@media(max-width:520px){
+  #sb2-inner{padding:56px 16px !important;}
+  #sb2-header{margin-bottom:40px !important;}
+}
+@media(prefers-reduced-motion:reduce){
+  .sb2-fade{transition:none !important;opacity:1 !important;transform:none !important;}
+  .sb2c{transition:none !important;}
+}
+</style>
+
+<script>
+(function(){
+
+/* ================================================================
+   CONFIG
+================================================================ */
+var C = {
+
+  /* SEO */
+  headingLevel: "h2", /* ЗМІНИТИ на "h1" якщо блок перший на сторінці */
+
+  /* ШАПКА */
+  eyebrow:       "Що ми робимо",                        /* ЗМІНИТИ */
+  headingPlain:  "Наші",                                 /* ЗМІНИТИ */
+  headingItalic: "послуги",                              /* ЗМІНИТИ: курсив, золотий */
+  headingPlain2: " — від проекту до ключа",              /* ЗМІНИТИ */
+  subheading:    "Беремо на себе весь цикл робіт: проектування, матеріали, монтаж і здача об'єкту. Ви отримуєте результат без зайвого клопоту.", /* ЗМІНИТИ */
+
+  /* КАРТКИ */
+  services: [
+    {
+      image:    "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&q=80", /* ЗМІНИТИ */
+      imageAlt: "Дизайн-проект інтер'єру квартири",  /* ЗМІНИТИ */
+      title:    "Дизайн-проект",                      /* ЗМІНИТИ */
+      items:    ["Обмірювання приміщення","Концепція та стильове рішення","3D-візуалізація всіх кімнат","Робоча документація для будівельників","Специфікація матеріалів і меблів"], /* ЗМІНИТИ */
+      btnText:  "Замовити послугу",                   /* ЗМІНИТИ */
+      btnUrl:   "#popup:myform"                             /* ЗМІНИТИ */
+    },
+    {
+      image:    "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=900&q=80", /* ЗМІНИТИ */
+      imageAlt: "Ремонт квартири під ключ",           /* ЗМІНИТИ */
+      title:    "Ремонт під ключ",                    /* ЗМІНИТИ */
+      items:    ["Демонтаж і підготовка приміщення","Чорнова та чистова обробка","Монтаж сантехніки та електрики","Укладання підлоги та плитки","Встановлення дверей і меблів"], /* ЗМІНИТИ */
+      btnText:  "Замовити послугу",
+      btnUrl:   "#popup:myform"                         /* ЗМІНИТИ */
+    },
+    {
+      image:    "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=900&q=80", /* ЗМІНИТИ */
+      imageAlt: "Оздоблювальні роботи в будинку",     /* ЗМІНИТИ */
+      title:    "Оздоблення",                         /* ЗМІНИТИ */
+      items:    ["Штукатурка і шпаклювання стін","Малярні роботи","Укладання керамічної плитки","Монтаж натяжних стель","Декоративні покриття та фактури"], /* ЗМІНИТИ */
+      btnText:  "Замовити послугу",
+      btnUrl:   "#popup:myform"                          /* ЗМІНИТИ */
+    }
+  ],
+
+  /* КОЛЬОРИ */
+  colorBg:           "#111111",                 /* ЗМІНИТИ: фон блоку */
+  colorAccent:       "#C4A55A",                 /* ЗМІНИТИ: золотий акцент */
+  colorCardBg:       "#1B1B1B",                /* ЗМІНИТИ: фон тіла картки */
+  colorCardBorder:   "rgba(196,165,90,0.2)",   /* ЗМІНИТИ: рамка картки */
+  colorTitleLine:    "rgba(196,165,90,0.3)",   /* ЗМІНИТИ: лінія під назвою */
+  colorText:         "#FFFFFF",                /* ЗМІНИТИ: основний текст */
+  colorMuted:        "rgba(255,255,255,0.52)", /* ЗМІНИТИ: список і підзаголовок */
+  colorDot:          "#C4A55A",                /* ЗМІНИТИ: крапка списку */
+  colorBtnBg:        "transparent",           /* ЗМІНИТИ: фон кнопки */
+  colorBtnBorder:    "#C4A55A",               /* ЗМІНИТИ: рамка кнопки */
+  colorBtnText:      "#C4A55A",               /* ЗМІНИТИ: текст кнопки */
+  colorBtnHoverBg:   "#C4A55A",               /* ЗМІНИТИ: фон кнопки при наведенні */
+  colorBtnHoverText: "#111111",               /* ЗМІНИТИ: текст при наведенні */
+
+  /* ШРИФТИ */
+  fontHeading:    "Cormorant Garamond",  /* ЗМІНИТИ */
+  fontBody:       "Montserrat",          /* ЗМІНИТИ */
+  fontHeadingUrl: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap", /* ЗМІНИТИ */
+  fontBodyUrl:    "https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&display=swap" /* ЗМІНИТИ */
+};
+
+/* ================================================================
+   ІНІЦІАЛІЗАЦІЯ
+================================================================ */
+
+/* Шрифти */
+var sf = document.createElement("style");
+sf.textContent = "@import url('"+C.fontHeadingUrl+"');\n@import url('"+C.fontBodyUrl+"');";
+document.head.appendChild(sf);
+
+/* Кольори та шрифти — пишемо inline через JS щоб перебити Tilda */
+var root = document.getElementById("sb2");
+root.style.cssText = "background:"+C.colorBg+";";
+
+var ds = document.createElement("style");
+ds.textContent =
+  "#sb2{background:"+C.colorBg+" !important;}" +
+  "#sb2-eyebrow{color:"+C.colorAccent+" !important;font-family:'"+C.fontBody+"',sans-serif !important;}" +
+  "#sb2-sub{color:"+C.colorMuted+" !important;font-family:'"+C.fontBody+"',sans-serif !important;}" +
+  "#sb2-htag h1,#sb2-htag h2{color:"+C.colorText+" !important;font-family:'"+C.fontHeading+"',serif !important;}" +
+  "#sb2-htag em{color:"+C.colorAccent+" !important;}" +
+  ".sb2c{background:"+C.colorCardBg+" !important;border:1px solid "+C.colorCardBorder+" !important;}" +
+  ".sb2c-iw::after{background-color:"+C.colorAccent+" !important;}" +
+  ".sb2c-title{color:"+C.colorText+" !important;font-family:'"+C.fontHeading+"',serif !important;border-bottom:1px solid "+C.colorTitleLine+" !important;}" +
+  ".sb2c-list li{color:"+C.colorMuted+" !important;font-family:'"+C.fontBody+"',sans-serif !important;}" +
+  ".sb2c-list li::before{background:"+C.colorDot+" !important;}" +
+  ".sb2c-btn{background:"+C.colorBtnBg+" !important;border-color:"+C.colorBtnBorder+" !important;color:"+C.colorBtnText+" !important;font-family:'"+C.fontBody+"',sans-serif !important;}" +
+  ".sb2c-btn:hover{background:"+C.colorBtnHoverBg+" !important;color:"+C.colorBtnHoverText+" !important;}";
+document.head.appendChild(ds);
+
+/* Шапка — ставимо inline style напряму */
+var eyebrow = document.getElementById("sb2-eyebrow");
+eyebrow.textContent = C.eyebrow;
+eyebrow.style.cssText = "text-align:center;display:block;color:"+C.colorAccent+";font-family:'"+C.fontBody+"',sans-serif;letter-spacing:0.2em;font-size:12px;text-transform:uppercase;margin-bottom:18px !important;";
+
+var subEl = document.getElementById("sb2-sub");
+subEl.textContent = C.subheading;
+subEl.style.cssText = "text-align:center !important;display:block;color:"+C.colorMuted+";font-family:'"+C.fontBody+"',sans-serif;font-size:16px;line-height:1.7;max-width:580px;margin:0 auto;";
+
+var hw = document.getElementById("sb2-htag");
+var hl = document.createElement(C.headingLevel);
+hl.innerHTML = C.headingPlain+" <em>"+C.headingItalic+"</em>"+C.headingPlain2;
+hl.style.cssText = "text-align:center !important;font-family:'"+C.fontHeading+"',serif !important;color:"+C.colorText+";font-size:clamp(34px,4.5vw,58px);line-height:1.1;font-weight:400;margin-bottom:22px !important;";
+hw.appendChild(hl);
+
+/* Картки */
+var grid = document.getElementById("sb2-grid");
+C.services.forEach(function(svc){
+  var card = document.createElement("article");
+  card.className = "sb2c sb2-fade";
+
+  var iw = document.createElement("div");
+  iw.className = "sb2c-iw";
+  var img = document.createElement("img");
+  img.src = svc.image; img.alt = svc.imageAlt;
+  img.className = "sb2c-img"; img.loading = "lazy"; img.decoding = "async";
+  iw.appendChild(img);
+
+  var body = document.createElement("div");
+  body.className = "sb2c-body";
+  body.style.cssText = "background:"+C.colorCardBg+";padding:26px 26px 28px;display:flex;flex-direction:column;flex:1;";
+
+  var title = document.createElement("h3");
+  title.className = "sb2c-title";
+  title.textContent = svc.title;
+  title.style.cssText = "color:"+C.colorText+";font-family:'"+C.fontHeading+"',serif;font-size:26px;font-weight:400;line-height:1.15;margin-bottom:16px !important;padding-bottom:16px !important;border-bottom:1px solid "+C.colorTitleLine+";";
+
+  var ul = document.createElement("ul");
+  ul.className = "sb2c-list";
+  ul.style.cssText = "list-style:none;margin-bottom:26px !important;flex:1;";
+  svc.items.forEach(function(item){
+    var li = document.createElement("li");
+    li.textContent = item;
+    li.style.cssText = "color:"+C.colorMuted+";font-family:'"+C.fontBody+"',sans-serif;font-size:14px;line-height:1.55;padding:9px 0 9px 20px !important;position:relative;border-bottom:1px solid rgba(255,255,255,0.07);";
+    ul.appendChild(li);
+  });
+
+  var btn = document.createElement("a");
+  btn.className = "sb2c-btn";
+  btn.href = svc.btnUrl; btn.textContent = svc.btnText;
+  btn.style.cssText = "display:block;width:100%;padding:14px 20px !important;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none !important;border:1px solid "+C.colorBtnBorder+";text-align:center;cursor:pointer;background:"+C.colorBtnBg+";color:"+C.colorBtnText+" !important;font-family:'"+C.fontBody+"',sans-serif;transition:background 0.3s ease,letter-spacing 0.3s ease;margin-top:auto;";
+
+  btn.addEventListener("mouseover",function(){
+    this.style.background = C.colorBtnHoverBg;
+    this.style.setProperty("color", C.colorBtnHoverText, "important");
+  });
+  btn.addEventListener("mouseout",function(){
+    this.style.background = C.colorBtnBg;
+    this.style.setProperty("color", C.colorBtnText, "important");
+  });
+
+  body.appendChild(title);
+  body.appendChild(ul);
+  body.appendChild(btn);
+  card.appendChild(iw);
+  card.appendChild(body);
+  grid.appendChild(card);
+});
+
+/* Scroll-анімація */
+var targets = [eyebrow, hw, subEl].concat(Array.from(document.querySelectorAll(".sb2c")));
+if("IntersectionObserver" in window){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("sb2-in"); io.unobserve(e.target); } });
+  },{threshold:0.1});
+  targets.forEach(function(el){ if(el) io.observe(el); });
+} else {
+  targets.forEach(function(el){ if(el) el.classList.add("sb2-in"); });
+}
+
+})();
+</script>
+
+<section id="about-block" aria-label="Про нас">
+  <div id="about-root"></div>
+</section>
+ 
+<script>
+/* ============================================================
+   CONFIG — тут змінюєш усе
+   ============================================================ */
+var CONFIG_ABOUT = {
+ 
+  /* --- ШРИФТИ --- */
+  fontHeading: "Cormorant Garamond",         /* ЗМІНИТИ — шрифт заголовків */
+  fontBody: "Montserrat",                    /* ЗМІНИТИ — шрифт тексту і кнопок */
+  fontHeadingUrl: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&display=swap", /* ЗМІНИТИ */
+  fontBodyUrl: "https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap",        /* ЗМІНИТИ */
+ 
+  /* --- SEO --- */
+  headingLevel: "h2",                        /* ЗМІНИТИ на h1 якщо блок перший на сторінці */
+ 
+  /* --- ТЕКСТИ ШАПКИ --- */
+  eyebrow: "ПРО НАС",                        /* ЗМІНИТИ — надпис над заголовком */
+  heading: "Будуємо з душею",                /* ЗМІНИТИ — перше слово підсвічується золотом */
+  subheading: "Ми — команда майстрів з понад 10 роками досвіду у ремонті та оздобленні квартир і будинків. Кожен проєкт виконуємо як власний — з увагою до деталей і повагою до вашого часу.", /* ЗМІНИТИ */
+ 
+  /* --- ЛІЧИЛЬНИКИ (цифри) --- */
+  stats: [
+    { value: 10,  suffix: "+",  label: "років на ринку"        }, /* ЗМІНИТИ */
+    { value: 340, suffix: "",   label: "завершених проєктів"   }, /* ЗМІНИТИ */
+    { value: 98,  suffix: "%",  label: "задоволених клієнтів"  }, /* ЗМІНИТИ */
+    { value: 47,  suffix: "",   label: "майстрів у команді"    }  /* ЗМІНИТИ */
+  ],
+ 
+  /* --- ФОТО КОМАНДИ / ІНТЕР'ЄРУ --- */
+  photo: {
+    src: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=80", /* ЗМІНИТИ — фото команди або об'єкту */
+    alt: "Команда майстрів компанії за роботою на будівельному об'єкті",             /* ЗМІНИТИ — SEO опис */
+    caption: "Наша команда на об'єкті"       /* ЗМІНИТИ — підпис під фото */
+  },
+ 
+  /* --- КНОПКА --- */
+  ctaText: "Зв'язатись з нами",              /* ЗМІНИТИ */
+  ctaUrl: "#contacts",                       /* ЗМІНИТИ */
+ 
+  /* --- КОЛЬОРИ --- */
+  colorBg: "#141414",                        /* ЗМІНИТИ — фон секції */
+  colorBgLeft: "#0f0f0f",                    /* ЗМІНИТИ — фон лівої колонки */
+  colorAccent: "#C9A96E",                    /* ЗМІНИТИ — золотий акцент */
+  colorTextPrimary: "#FFFFFF",               /* ЗМІНИТИ — основний текст */
+  colorTextSecondary: "#A0A0A0",             /* ЗМІНИТИ — другорядний текст */
+  colorStatValue: "#FFFFFF",                 /* ЗМІНИТИ — великі цифри лічильників */
+  colorStatLabel: "#808080",                 /* ЗМІНИТИ — підписи під цифрами */
+  colorBtnBg: "#C9A96E",                     /* ЗМІНИТИ — фон кнопки */
+  colorBtnText: "#0f0f0f",                   /* ЗМІНИТИ — колір тексту кнопки */
+  colorBtnBorder: "#C9A96E",                 /* ЗМІНИТИ — рамка кнопки */
+  colorBtnHoverBg: "transparent",            /* ЗМІНИТИ — фон кнопки при наведенні */
+  colorBtnHoverText: "#C9A96E",              /* ЗМІНИТИ — текст кнопки при наведенні */
+  colorDivider: "rgba(201,169,110,0.2)",     /* ЗМІНИТИ — лінія між секціями */
+  colorCaptionText: "#606060",               /* ЗМІНИТИ — підпис під фото */
+  colorStatDivider: "rgba(255,255,255,0.08)" /* ЗМІНИТИ — роздільники між лічильниками */
+};
+/* ============================================================
+   КІНЕЦЬ CONFIG
+   ============================================================ */
+ 
+ 
+/* --- Шрифти --- */
+(function() {
+  var id = "about-fonts-style";
+  if (!document.getElementById(id)) {
+    var s = document.createElement("style");
+    s.id = id;
+    s.innerHTML =
+      "@import url('" + CONFIG_ABOUT.fontHeadingUrl + "');\n" +
+      "@import url('" + CONFIG_ABOUT.fontBodyUrl + "');";
+    document.head.appendChild(s);
+  }
+})();
+ 
+/* --- Рендер --- */
+(function() {
+  var C = CONFIG_ABOUT;
+  var root = document.getElementById("about-root");
+  if (!root) return;
+ 
+  /* --- CSS --- */
+  var styleId = "about-block-style";
+  if (!document.getElementById(styleId)) {
+    var css = "\
+#about-block {\
+  background: " + C.colorBg + ";\
+  border-top: 1px solid " + C.colorDivider + ";\
+  padding: 0;\
+  overflow: hidden;\
+}\
+.ab-inner {\
+  max-width: 1200px;\
+  margin: 0 auto;\
+  padding: 100px 20px 110px;\
+}\
+.ab-top {\
+  display: grid;\
+  grid-template-columns: 1fr 1fr;\
+  gap: 80px;\
+  align-items: start;\
+  margin-bottom: 80px;\
+}\
+.ab-eyebrow {\
+  font-family: '" + C.fontBody + "', sans-serif;\
+  font-size: 11px;\
+  letter-spacing: 3px;\
+  color: " + C.colorAccent + ";\
+  text-transform: uppercase;\
+  display: block;\
+  margin-bottom: 18px;\
+}\
+.ab-heading {\
+  font-family: '" + C.fontHeading + "', serif;\
+  font-size: clamp(36px, 4.5vw, 56px);\
+  font-weight: 400;\
+  color: " + C.colorTextPrimary + ";\
+  margin: 0 0 24px;\
+  line-height: 1.1;\
+}\
+.ab-heading span {\
+  color: " + C.colorAccent + ";\
+}\
+.ab-subheading {\
+  font-family: '" + C.fontBody + "', sans-serif;\
+  font-size: 16px;\
+  line-height: 1.8;\
+  color: " + C.colorTextSecondary + ";\
+  margin: 0 0 40px;\
+}\
+.ab-cta {\
+  display: inline-block;\
+  font-family: '" + C.fontBody + "', sans-serif !important;\
+  font-size: 13px !important;\
+  font-weight: 600 !important;\
+  letter-spacing: 1.5px !important;\
+  text-transform: uppercase !important;\
+  color: " + C.colorBtnText + " !important;\
+  background: " + C.colorBtnBg + ";\
+  border: 1.5px solid " + C.colorBtnBorder + ";\
+  padding: 15px 40px;\
+  text-decoration: none !important;\
+  border-radius: 2px;\
+  transition: background 0.3s ease, color 0.3s ease;\
+  cursor: pointer;\
+}\
+.ab-cta:hover {\
+  background: " + C.colorBtnHoverBg + " !important;\
+  color: " + C.colorBtnHoverText + " !important;\
+}\
+.ab-photo-col {\
+  position: relative;\
+}\
+.ab-photo-frame {\
+  position: relative;\
+  border-radius: 3px;\
+  overflow: hidden;\
+}\
+.ab-photo-frame img {\
+  width: 100%;\
+  display: block;\
+  height: 480px;\
+  object-fit: cover;\
+  transition: transform 0.7s cubic-bezier(.25,.8,.25,1);\
+}\
+.ab-photo-frame:hover img {\
+  transform: scale(1.04);\
+}\
+.ab-photo-accent {\
+  position: absolute;\
+  top: -18px;\
+  right: -18px;\
+  width: 90px;\
+  height: 90px;\
+  border: 2px solid " + C.colorAccent + ";\
+  border-radius: 2px;\
+  z-index: 0;\
+  opacity: 0.5;\
+}\
+.ab-photo-caption {\
+  font-family: '" + C.fontBody + "', sans-serif;\
+  font-size: 11px;\
+  letter-spacing: 1.5px;\
+  text-transform: uppercase;\
+  color: " + C.colorCaptionText + ";\
+  margin-top: 14px;\
+  text-align: right;\
+}\
+.ab-stats {\
+  display: grid;\
+  grid-template-columns: repeat(4, 1fr);\
+  border-top: 1px solid " + C.colorStatDivider + ";\
+  border-bottom: 1px solid " + C.colorStatDivider + ";\
+  margin-bottom: 80px;\
+  padding: 40px 0;\
+}\
+.ab-stat {\
+  text-align: center;\
+  padding: 0 20px;\
+  border-right: 1px solid " + C.colorStatDivider + ";\
+}\
+.ab-stat:last-child {\
+  border-right: none;\
+}\
+.ab-stat-value {\
+  font-family: '" + C.fontHeading + "', serif;\
+  font-size: clamp(40px, 5vw, 64px);\
+  font-weight: 400;\
+  color: " + C.colorStatValue + ";\
+  line-height: 1;\
+  display: block;\
+  margin-bottom: 8px;\
+}\
+.ab-stat-value em {\
+  color: " + C.colorAccent + ";\
+  font-style: normal;\
+}\
+.ab-stat-label {\
+  font-family: '" + C.fontBody + "', sans-serif;\
+  font-size: 12px;\
+  letter-spacing: 0.5px;\
+  color: " + C.colorStatLabel + ";\
+  line-height: 1.4;\
+  display: block;\
+}\
+@media (max-width: 1024px) {\
+  .ab-stats {\
+    grid-template-columns: repeat(2, 1fr);\
+  }\
+  .ab-stat:nth-child(2) {\
+    border-right: none;\
+  }\
+  .ab-stat:nth-child(3) {\
+    border-top: 1px solid " + C.colorStatDivider + ";\
+  }\
+  .ab-stat:nth-child(4) {\
+    border-top: 1px solid " + C.colorStatDivider + ";\
+  }\
+}\
+@media (max-width: 768px) {\
+  .ab-top {\
+    grid-template-columns: 1fr;\
+    gap: 48px;\
+    margin-bottom: 56px;\
+  }\
+  .ab-photo-accent {\
+    display: none;\
+  }\
+  .ab-photo-frame img {\
+    height: 300px;\
+  }\
+}\
+@media (max-width: 600px) {\
+  .ab-inner {\
+    padding: 70px 16px 80px;\
+  }\
+  .ab-stats {\
+    grid-template-columns: repeat(2, 1fr);\
+    padding: 28px 0;\
+  }\
+  .ab-stat {\
+    padding: 14px 10px;\
+  }\
+}\
+@media (prefers-reduced-motion: reduce) {\
+  .ab-photo-frame img, .ab-cta {\
+    transition: none !important;\
+  }\
+  .ab-photo-frame:hover img {\
+    transform: none;\
+  }\
+}";
+    var st = document.createElement("style");
+    st.id = styleId;
+    st.innerHTML = css;
+    document.head.appendChild(st);
+  }
+ 
+  /* --- HTML --- */
+  var hl = C.headingLevel || "h2";
+  var words = C.heading.split(" ");
+  var firstWord = words[0];
+  var restWords = words.slice(1).join(" ");
+ 
+  /* статистика */
+  var statsHtml = "";
+  for (var i = 0; i < C.stats.length; i++) {
+    var s = C.stats[i];
+    statsHtml +=
+      "<div class='ab-stat' data-target='" + s.value + "' data-suffix='" + s.suffix + "'>" +
+      "<span class='ab-stat-value'>0<em>" + s.suffix + "</em></span>" +
+      "<span class='ab-stat-label'>" + s.label + "</span>" +
+      "</div>";
+  }
+ 
+  root.innerHTML =
+    "<div class='ab-inner'>" +
+ 
+    /* верхня частина: текст + фото */
+    "<div class='ab-top'>" +
+ 
+    "<div class='ab-text-col'>" +
+    "<span class='ab-eyebrow'>" + C.eyebrow + "</span>" +
+    "<" + hl + " class='ab-heading'><span>" + firstWord + "</span>" + (restWords ? " " + restWords : "") + "</" + hl + ">" +
+    "<p class='ab-subheading'>" + C.subheading + "</p>" +
+    "<a href='" + C.ctaUrl + "' class='ab-cta'>" + C.ctaText + "</a>" +
+    "</div>" +
+ 
+    "<div class='ab-photo-col'>" +
+    "<div class='ab-photo-accent' aria-hidden='true'></div>" +
+    "<div class='ab-photo-frame'>" +
+    "<img src='" + C.photo.src + "' alt='" + C.photo.alt + "' loading='lazy' decoding='async'/>" +
+    "</div>" +
+    "<p class='ab-photo-caption'>" + C.photo.caption + "</p>" +
+    "</div>" +
+ 
+    "</div>" +
+ 
+    /* лічильники */
+    "<div class='ab-stats' id='ab-stats-row'>" + statsHtml + "</div>" +
+ 
+    "</div>";
+ 
+  /* --- Анімація лічильників --- */
+  function animateCounters() {
+    var items = root.querySelectorAll(".ab-stat");
+    items.forEach(function(item) {
+      var target = parseInt(item.getAttribute("data-target"), 10);
+      var suffix = item.getAttribute("data-suffix") || "";
+      var valueEl = item.querySelector(".ab-stat-value");
+      if (!valueEl) return;
+      var start = 0;
+      var duration = 1600;
+      var startTime = null;
+      function step(ts) {
+        if (!startTime) startTime = ts;
+        var progress = Math.min((ts - startTime) / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        var current = Math.round(eased * target);
+        valueEl.innerHTML = current + "<em>" + suffix + "</em>";
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+ 
+  /* --- Scroll-анімація появи --- */
+  var fadeEls = [];
+  var textCol = root.querySelector(".ab-text-col");
+  var photoCol = root.querySelector(".ab-photo-col");
+  var statsRow = root.querySelector("#ab-stats-row");
+ 
+  if (textCol) fadeEls.push({ el: textCol, delay: 0 });
+  if (photoCol) fadeEls.push({ el: photoCol, delay: 150 });
+  if (statsRow) fadeEls.push({ el: statsRow, delay: 0 });
+ 
+  fadeEls.forEach(function(item) {
+    item.el.style.opacity = "0";
+    item.el.style.transform = "translateY(24px)";
+    item.el.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+  });
+ 
+  if (!("IntersectionObserver" in window)) {
+    fadeEls.forEach(function(item) {
+      item.el.style.opacity = "1";
+      item.el.style.transform = "none";
+    });
+    animateCounters();
+    return;
+  }
+ 
+  var counterDone = false;
+ 
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      var delay = parseInt(el.getAttribute("data-anim-delay") || "0", 10);
+      setTimeout(function() {
+        el.style.opacity = "1";
+        el.style.transform = "translateY(0)";
+      }, delay);
+      observer.unobserve(el);
+    });
+  }, { threshold: 0.1 });
+ 
+  var counterObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting && !counterDone) {
+        counterDone = true;
+        animateCounters();
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+ 
+  fadeEls.forEach(function(item) {
+    item.el.setAttribute("data-anim-delay", String(item.delay));
+    observer.observe(item.el);
+  });
+ 
+  if (statsRow) counterObserver.observe(statsRow);
+ 
+})();
+</script>
+
+<section id="reno-cta2">
+
+<style id="reno-cta2-fonts"></style>
+
+<style>
+#reno-cta2 *,
+#reno-cta2 *::before,
+#reno-cta2 *::after{box-sizing:border-box;margin:0;padding:0;}
+
+#reno-cta2{position:relative;width:100%;min-height:340px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+
+#reno-cta2 .c2-bg{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;}
+
+#reno-cta2 .c2-overlay{position:absolute;inset:0;}
+
+#reno-cta2 .c2-content{position:relative;z-index:2;max-width:720px;padding:80px 32px;text-align:center;opacity:0;transform:translateY(20px);transition:opacity 0.6s ease, transform 0.6s ease;}
+
+#reno-cta2 .c2-content.c2-visible{opacity:1;transform:translateY(0);}
+
+#reno-cta2 .c2-eyebrow{display:inline-block;font-size:11px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:20px;}
+
+#reno-cta2 .c2-heading{font-size:clamp(28px,4vw,46px);font-weight:700;line-height:1.15;letter-spacing:-0.02em;margin-bottom:16px;}
+
+#reno-cta2 .c2-sub{font-size:clamp(14px,1.5vw,17px);line-height:1.6;margin-bottom:36px;}
+
+#reno-cta2 .c2-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+#reno-cta2 .c2-btn{display:inline-block;padding:16px 36px;font-size:14px;font-weight:600;letter-spacing:0.04em;text-decoration:none !important;border-radius:3px;border:2px solid transparent;cursor:pointer;white-space:nowrap;transition:transform 0.22s ease, box-shadow 0.22s ease;}
+
+#reno-cta2 .c2-btn:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,0.3);}
+
+@media (max-width:640px){
+  #reno-cta2 .c2-content{padding:60px 20px;}
+  #reno-cta2 .c2-buttons{flex-direction:column;align-items:stretch;}
+}
+
+@media (prefers-reduced-motion:reduce){
+  #reno-cta2 .c2-content{transition:none !important;opacity:1 !important;transform:none !important;}
+  #reno-cta2 .c2-btn{transition:none !important;}
+}
+</style>
+
+<div class="c2-bg" id="c2Bg"></div>
+<div class="c2-overlay" id="c2Overlay"></div>
+
+<div class="c2-content" id="c2Content">
+  <span class="c2-eyebrow" id="c2Eyebrow"></span>
+  <h3 class="c2-heading" id="c2Heading"></h3>
+  <p class="c2-sub" id="c2Sub"></p>
+  <div class="c2-buttons" id="c2Buttons"></div>
+</div>
+
+<script>
+(function(){
+
+  /* ========================================================
+     CONFIG — ЗМІНЮЙТЕ ТІЛЬКИ ТУТ
+     ======================================================== */
+  var CONFIG = {
+    eyebrow:    "Час дiяти",                                                    /* ЗМІНИТИ */
+    heading:    "Готовi розпочати ремонт своєї мрiї?",                          /* ЗМІНИТИ */
+    subheading: "Залиште заявку зараз i отримайте попереднiй кошторис протягом 24 годин — безкоштовно i без зобов'язань.", /* ЗМІНИТИ */
+
+    btn1Text: "Замовити консультацiю",   /* ЗМІНИТИ */
+    btn1Href: "#popup:myform",           /* НЕ МІНЯТИ — відкриває поп-ап */
+    btn2Text: "Зателефонувати",          /* ЗМІНИТИ */
+    btn2Href: "tel:+380670000000",       /* ЗМІНИТИ */
+
+    bgImage: "https://images.unsplash.com/photo-1600566752734-2a0cd53e8267?w=1800&q=80", /* ЗМІНИТИ */
+
+    colorBg:            "#0f0d0b",
+    colorOverlayFrom:   "rgba(10,8,6,0.9)",
+    colorOverlayTo:     "rgba(10,8,6,0.72)",
+    colorEyebrow:       "#c49c61",
+    colorHeading:       "#f5f0e8",
+    colorSub:           "rgba(245,240,232,0.78)",
+    colorBtn1Bg:        "#c49c61",
+    colorBtn1Text:      "#0f0d0b",
+    colorBtn1Border:    "#c49c61",
+    colorBtn2Bg:        "transparent",
+    colorBtn2Text:      "#f5f0e8",
+    colorBtn2Border:    "rgba(245,240,232,0.45)",
+
+    fontHeading:    "Cormorant Garamond",
+    fontBody:       "Inter",
+    fontHeadingUrl: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap",
+    fontBodyUrl:    "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+  };
+  /* ======================================================== */
+
+  var fontStyle = document.getElementById('reno-cta2-fonts');
+  fontStyle.textContent =
+    '@import url("' + CONFIG.fontHeadingUrl + '");\n' +
+    '@import url("' + CONFIG.fontBodyUrl + '");';
+  var fH = '"' + CONFIG.fontHeading + '", serif';
+  var fB = '"' + CONFIG.fontBody + '", sans-serif';
+
+  var bg = document.getElementById('c2Bg');
+  bg.style.backgroundImage = 'url("' + CONFIG.bgImage + '")';
+  bg.style.backgroundColor = CONFIG.colorBg;
+
+  var overlay = document.getElementById('c2Overlay');
+  overlay.style.background = 'linear-gradient(120deg, ' + CONFIG.colorOverlayFrom + ' 0%, ' + CONFIG.colorOverlayTo + ' 100%)';
+
+  var eyebrow = document.getElementById('c2Eyebrow');
+  eyebrow.textContent = CONFIG.eyebrow;
+  eyebrow.style.color = CONFIG.colorEyebrow;
+  eyebrow.style.fontFamily = fB;
+
+  var heading = document.getElementById('c2Heading');
+  heading.textContent = CONFIG.heading;
+  heading.style.color = CONFIG.colorHeading;
+  heading.style.fontFamily = fH;
+
+  var sub = document.getElementById('c2Sub');
+  sub.textContent = CONFIG.subheading;
+  sub.style.color = CONFIG.colorSub;
+  sub.style.fontFamily = fB;
+
+  function makeBtn(text, href, bgc, color, border){
+    var a = document.createElement('a');
+    a.className = 'c2-btn';
+    a.textContent = text;
+    a.href = href;
+    a.style.cssText = 'background:' + bgc + ';color:' + color + ' !important;border-color:' + border + ';font-family:' + fB + ';';
+    return a;
+  }
+
+  var btnsWrap = document.getElementById('c2Buttons');
+  btnsWrap.appendChild(makeBtn(CONFIG.btn1Text, CONFIG.btn1Href, CONFIG.colorBtn1Bg, CONFIG.colorBtn1Text, CONFIG.colorBtn1Border));
+  btnsWrap.appendChild(makeBtn(CONFIG.btn2Text, CONFIG.btn2Href, CONFIG.colorBtn2Bg, CONFIG.colorBtn2Text, CONFIG.colorBtn2Border));
+
+  var content = document.getElementById('c2Content');
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function(entries){
+      if (entries[0].isIntersecting) { content.classList.add('c2-visible'); obs.disconnect(); }
+    }, { threshold: 0.2 });
+    obs.observe(content);
+  } else {
+    content.classList.add('c2-visible');
+  }
+
+})();
+</script>
+
+</section>
+<section id="gallery-block" aria-label="Фотогалерея наших робіт">
+  <div id="gallery-root"></div>
+</section>
+ 
+<script>
+/* ============================================================
+   CONFIG — тут змінюєш усе
+   ============================================================ */
+var CONFIG_GALLERY = {
+ 
+  /* --- ШРИФТИ --- */
+  fontHeading: "Cormorant Garamond",         /* ЗМІНИТИ */
+  fontBody: "Montserrat",                    /* ЗМІНИТИ */
+  fontHeadingUrl: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&display=swap", /* ЗМІНИТИ */
+  fontBodyUrl: "https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap",        /* ЗМІНИТИ */
+ 
+  /* --- SEO --- */
+  headingLevel: "h2",                        /* ЗМІНИТИ на h1 якщо блок перший на сторінці */
+ 
+  /* --- ТЕКСТИ --- */
+  eyebrow: "ГАЛЕРЕЯ",                        /* ЗМІНИТИ */
+  heading: "Фото наших робіт",               /* ЗМІНИТИ — перше слово підсвічується акцентом */
+  subheading: "Реальні об'єкти без фотошопу. Кожне фото зроблено після здачі роботи клієнту.", /* ЗМІНИТИ */
+ 
+  /* --- ФІЛЬТРИ --- */
+  showFilters: true,                         /* ЗМІНИТИ — true щоб показати фільтри, false щоб сховати */
+  filterAll: "Всі роботи",                   /* ЗМІНИТИ — назва кнопки "усі" */
+ 
+  /* --- ФОТО (масив) ---
+     category — має збігатись з назвами у filters нижче
+     size: "normal" = квадрат, "wide" = широке фото (2 клітинки)  */
+  photos: [
+    {
+      src: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=85", /* ЗМІНИТИ */
+      alt: "Вітальня після ремонту в сучасному стилі, світлі стіни та дерев'яна підлога", /* ЗМІНИТИ */
+      category: "Квартири",                  /* ЗМІНИТИ — має збігатись з filters */
+      title: "Вітальня, 28 м²",             /* ЗМІНИТИ */
+      size: "wide"                           /* ЗМІНИТИ — "wide" або "normal" */
+    },
+    {
+      src: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=85",    /* ЗМІНИТИ */
+      alt: "Ванна кімната з мармуровою плиткою та прихованим підсвічуванням",          /* ЗМІНИТИ */
+      category: "Ванні кімнати",             /* ЗМІНИТИ */
+      title: "Ванна кімната, 14 м²",        /* ЗМІНИТИ */
+      size: "normal"                         /* ЗМІНИТИ */
+    },
+    {
+      src: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=85", /* ЗМІНИТИ */
+      alt: "Спальня у скандинавському стилі з панорамним вікном",                      /* ЗМІНИТИ */
+      category: "Квартири",                  /* ЗМІНИТИ */
+      title: "Спальня, 18 м²",              /* ЗМІНИТИ */
+      size: "normal"                         /* ЗМІНИТИ */
+    },
+    {
+      src: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=85", /* ЗМІНИТИ */
+      alt: "Кухня-їдальня відкритого планування в заміському будинку",                 /* ЗМІНИТИ */
+      category: "Будинки",                   /* ЗМІНИТИ */
+      title: "Кухня-їдальня, 42 м²",        /* ЗМІНИТИ */
+      size: "normal"                         /* ЗМІНИТИ */
+    },
+    {
+      src: "https://images.unsplash.com/photo-1600121848594-d8644e57abab?w=800&q=85", /* ЗМІНИТИ */
+      alt: "Коридор після ремонту під ключ, вбудована шафа-купе та LED підсвітка",    /* ЗМІНИТИ */
+      category: "Квартири",                  /* ЗМІНИТИ */
+      title: "Коридор, 8 м²",               /* ЗМІНИТИ */
+      size: "normal"                         /* ЗМІНИТИ */
+    },
+    {
+      src: "https://images.unsplash.com/photo-1560448204-603b3fc33ddc?w=1200&q=85",   /* ЗМІНИТИ */
+      alt: "Офіс у стилі лофт після ремонту, відкритий простір та цегляна стіна",     /* ЗМІНИТИ */
+      category: "Комерція",                  /* ЗМІНИТИ */
+      title: "Офіс лофт, 120 м²",           /* ЗМІНИТИ */
+      size: "wide"                           /* ЗМІНИТИ */
+    },
+    {
+      src: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&q=85", /* ЗМІНИТИ */
+      alt: "Санвузол суміщений після косметичного ремонту, біла плитка під мармур",   /* ЗМІНИТИ */
+      category: "Ванні кімнати",             /* ЗМІНИТИ */
+      title: "Санвузол, 7 м²",              /* ЗМІНИТИ */
+      size: "normal"                         /* ЗМІНИТИ */
+    },
+    {
+      src: "https://images.unsplash.com/photo-1565182999561-18d7dc61c393?w=800&q=85", /* ЗМІНИТИ */
+      alt: "Дитяча кімната з функціональними меблями та зонуванням простору",          /* ЗМІНИТИ */
+      category: "Квартири",                  /* ЗМІНИТИ */
+      title: "Дитяча кімната, 16 м²",       /* ЗМІНИТИ */
+      size: "normal"                         /* ЗМІНИТИ */
+    },
+    {
+      src: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=85", /* ЗМІНИТИ */
+      alt: "Фасад приватного будинку після оздоблення, штукатурка та деревні акценти", /* ЗМІНИТИ */
+      category: "Будинки",                   /* ЗМІНИТИ */
+      title: "Фасад будинку",               /* ЗМІНИТИ */
+      size: "normal"                         /* ЗМІНИТИ */
+    }
+  ],
+ 
+  /* --- ФІЛЬТРИ (категорії) ---
+     Мають збігатись зі значеннями category у фотографіях вище */
+  filters: ["Квартири", "Будинки", "Ванні кімнати", "Комерція"], /* ЗМІНИТИ */
+ 
+  /* --- КОЛЬОРИ (світла кремова тема) --- */
+  colorBg: "#f7f4ee",                        /* ЗМІНИТИ — фон секції */
+  colorAccent: "#C9A96E",                    /* ЗМІНИТИ — золотий акцент */
+  colorTextPrimary: "#1A1A1A",               /* ЗМІНИТИ — основний текст */
+  colorTextSecondary: "#6B6560",             /* ЗМІНИТИ — другорядний текст */
+  colorDivider: "rgba(26,26,26,0.1)",        /* ЗМІНИТИ — лінія між секціями */
+  colorFilterBg: "transparent",             /* ЗМІНИТИ — фон кнопки фільтра */
+  colorFilterBorder: "rgba(26,26,26,0.2)",   /* ЗМІНИТИ — рамка кнопки фільтра */
+  colorFilterText: "#6B6560",                /* ЗМІНИТИ — текст кнопки фільтра */
+  colorFilterActiveBg: "#1A1A1A",            /* ЗМІНИТИ — фон активного фільтра */
+  colorFilterActiveText: "#F5F0E8",          /* ЗМІНИТИ — текст активного фільтра */
+  colorOverlay: "rgba(15,12,8,0.6)",         /* ЗМІНИТИ — затемнення на фото при hover */
+  colorOverlayText: "#FFFFFF",               /* ЗМІНИТИ — текст поверх фото */
+  colorOverlayAccent: "#C9A96E",             /* ЗМІНИТИ — акцентний текст поверх фото */
+  colorLightboxBg: "rgba(10,8,5,0.95)",      /* ЗМІНИТИ — фон лайтбоксу */
+  colorLightboxText: "#FFFFFF",              /* ЗМІНИТИ — текст у лайтбоксі */
+  colorLightboxBtn: "rgba(255,255,255,0.15)", /* ЗМІНИТИ — фон кнопок навігації лайтбоксу */
+  colorLightboxBtnHover: "rgba(201,169,110,0.4)" /* ЗМІНИТИ — hover кнопок лайтбоксу */
+};
+/* ============================================================
+   КІНЕЦЬ CONFIG
+   ============================================================ */
+ 
+ 
+/* --- Шрифти --- */
+(function() {
+  var id = "gallery-fonts-style";
+  if (!document.getElementById(id)) {
+    var s = document.createElement("style");
+    s.id = id;
+    s.innerHTML =
+      "@import url('" + CONFIG_GALLERY.fontHeadingUrl + "');\n" +
+      "@import url('" + CONFIG_GALLERY.fontBodyUrl + "');";
+    document.head.appendChild(s);
+  }
+})();
+ 
+/* --- Рендер --- */
+(function() {
+  var C = CONFIG_GALLERY;
+  var root = document.getElementById("gallery-root");
+  if (!root) return;
+  var currentFilter = "all";
+  var lightboxIndex = 0;
+  var visiblePhotos = [];
+ 
+  /* --- CSS --- */
+  var styleId = "gallery-block-style";
+  if (!document.getElementById(styleId)) {
+    var css = "\
+#gallery-block {\
+  background: " + C.colorBg + ";\
+  border-top: 1px solid " + C.colorDivider + ";\
+}\
+.gl-inner {\
+  max-width: 1400px;\
+  margin: 0 auto;\
+  padding: 100px 20px 110px;\
+}\
+.gl-header {\
+  display: grid;\
+  grid-template-columns: 1fr 1fr;\
+  gap: 60px;\
+  align-items: end;\
+  margin-bottom: 52px;\
+}\
+.gl-eyebrow {\
+  font-family: '" + C.fontBody + "', sans-serif;\
+  font-size: 11px;\
+  letter-spacing: 3px;\
+  color: " + C.colorAccent + ";\
+  text-transform: uppercase;\
+  display: block;\
+  margin-bottom: 18px;\
+}\
+.gl-heading {\
+  font-family: '" + C.fontHeading + "', serif;\
+  font-size: clamp(34px, 4.5vw, 56px);\
+  font-weight: 400;\
+  color: " + C.colorTextPrimary + ";\
+  margin: 0;\
+  line-height: 1.1;\
+}\
+.gl-heading span { color: " + C.colorAccent + "; }\
+.gl-subheading {\
+  font-family: '" + C.fontBody + "', sans-serif;\
+  font-size: 15px;\
+  line-height: 1.8;\
+  color: " + C.colorTextSecondary + ";\
+  margin: 0;\
+  align-self: end;\
+}\
+.gl-filters {\
+  display: flex;\
+  flex-wrap: wrap;\
+  gap: 8px;\
+  margin-bottom: 36px;\
+}\
+.gl-filter-btn {\
+  font-family: '" + C.fontBody + "', sans-serif;\
+  font-size: 11px;\
+  font-weight: 600;\
+  letter-spacing: 1.5px;\
+  text-transform: uppercase;\
+  color: " + C.colorFilterText + ";\
+  background: " + C.colorFilterBg + ";\
+  border: 1px solid " + C.colorFilterBorder + ";\
+  padding: 9px 20px;\
+  border-radius: 2px;\
+  cursor: pointer;\
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;\
+  outline: none;\
+}\
+.gl-filter-btn:hover {\
+  border-color: " + C.colorAccent + ";\
+  color: " + C.colorTextPrimary + ";\
+}\
+.gl-filter-btn.active {\
+  background: " + C.colorFilterActiveBg + ";\
+  color: " + C.colorFilterActiveText + ";\
+  border-color: " + C.colorFilterActiveBg + ";\
+}\
+.gl-grid {\
+  display: grid;\
+  grid-template-columns: repeat(4, 1fr);\
+  grid-auto-rows: 260px;\
+  gap: 6px;\
+}\
+.gl-item {\
+  position: relative;\
+  overflow: hidden;\
+  cursor: pointer;\
+  background: #ddd;\
+  outline: none;\
+}\
+.gl-item.wide {\
+  grid-column: span 2;\
+}\
+.gl-item img {\
+  width: 100%;\
+  height: 100%;\
+  object-fit: cover;\
+  display: block;\
+  transition: transform 0.6s cubic-bezier(.25,.8,.25,1);\
+}\
+.gl-item:hover img {\
+  transform: scale(1.06);\
+}\
+.gl-item-overlay {\
+  position: absolute;\
+  inset: 0;\
+  background: " + C.colorOverlay + ";\
+  opacity: 0;\
+  transition: opacity 0.35s ease;\
+  display: flex;\
+  flex-direction: column;\
+  justify-content: flex-end;\
+  padding: 22px 20px;\
+}\
+.gl-item:hover .gl-item-overlay {\
+  opacity: 1;\
+}\
+.gl-item-category {\
+  font-family: '" + C.fontBody + "', sans-serif;\
+  font-size: 10px;\
+  font-weight: 600;\
+  letter-spacing: 1.5px;\
+  text-transform: uppercase;\
+  color: " + C.colorOverlayAccent + ";\
+  margin-bottom: 6px;\
+}\
+.gl-item-title {\
+  font-family: '" + C.fontHeading + "', serif;\
+  font-size: 20px;\
+  font-weight: 400;\
+  color: " + C.colorOverlayText + ";\
+  line-height: 1.2;\
+}\
+.gl-item-icon {\
+  position: absolute;\
+  top: 16px;\
+  right: 16px;\
+  width: 36px;\
+  height: 36px;\
+  background: rgba(255,255,255,0.15);\
+  border-radius: 50%;\
+  display: flex;\
+  align-items: center;\
+  justify-content: center;\
+  opacity: 0;\
+  transition: opacity 0.35s ease;\
+}\
+.gl-item:hover .gl-item-icon { opacity: 1; }\
+.gl-item-icon svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 2; }\
+.gl-item.hidden {\
+  display: none;\
+}\
+/* --- ЛАЙТБОКС --- */\
+.gl-lightbox {\
+  position: fixed;\
+  inset: 0;\
+  background: " + C.colorLightboxBg + ";\
+  z-index: 99999;\
+  display: flex;\
+  align-items: center;\
+  justify-content: center;\
+  opacity: 0;\
+  pointer-events: none;\
+  transition: opacity 0.3s ease;\
+}\
+.gl-lightbox.open {\
+  opacity: 1;\
+  pointer-events: all;\
+}\
+.gl-lb-img-wrap {\
+  position: relative;\
+  max-width: 90vw;\
+  max-height: 85vh;\
+  display: flex;\
+  align-items: center;\
+  justify-content: center;\
+}\
+.gl-lb-img-wrap img {\
+  max-width: 90vw;\
+  max-height: 80vh;\
+  width: auto;\
+  height: auto;\
+  object-fit: contain;\
+  display: block;\
+  border-radius: 2px;\
+  transition: opacity 0.25s ease;\
+}\
+.gl-lb-caption {\
+  position: absolute;\
+  bottom: -40px;\
+  left: 0;\
+  right: 0;\
+  text-align: center;\
+  font-family: '" + C.fontBody + "', sans-serif;\
+  font-size: 12px;\
+  letter-spacing: 1px;\
+  color: rgba(255,255,255,0.5);\
+  text-transform: uppercase;\
+}\
+.gl-lb-close {\
+  position: fixed;\
+  top: 24px;\
+  right: 28px;\
+  width: 44px;\
+  height: 44px;\
+  background: " + C.colorLightboxBtn + ";\
+  border: none;\
+  border-radius: 50%;\
+  cursor: pointer;\
+  display: flex;\
+  align-items: center;\
+  justify-content: center;\
+  transition: background 0.2s ease;\
+  z-index: 2;\
+}\
+.gl-lb-close:hover { background: " + C.colorLightboxBtnHover + "; }\
+.gl-lb-close svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2; }\
+.gl-lb-prev, .gl-lb-next {\
+  position: fixed;\
+  top: 50%;\
+  transform: translateY(-50%);\
+  width: 52px;\
+  height: 52px;\
+  background: " + C.colorLightboxBtn + ";\
+  border: none;\
+  border-radius: 50%;\
+  cursor: pointer;\
+  display: flex;\
+  align-items: center;\
+  justify-content: center;\
+  transition: background 0.2s ease;\
+  z-index: 2;\
+}\
+.gl-lb-prev { left: 24px; }\
+.gl-lb-next { right: 24px; }\
+.gl-lb-prev:hover, .gl-lb-next:hover { background: " + C.colorLightboxBtnHover + "; }\
+.gl-lb-prev svg, .gl-lb-next svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2; }\
+.gl-lb-counter {\
+  position: fixed;\
+  bottom: 28px;\
+  left: 50%;\
+  transform: translateX(-50%);\
+  font-family: '" + C.fontBody + "', sans-serif;\
+  font-size: 11px;\
+  letter-spacing: 2px;\
+  color: rgba(255,255,255,0.4);\
+}\
+@media (max-width: 1024px) {\
+  .gl-grid {\
+    grid-template-columns: repeat(2, 1fr);\
+    grid-auto-rows: 240px;\
+  }\
+  .gl-item.wide { grid-column: span 2; }\
+  .gl-header { grid-template-columns: 1fr; gap: 20px; margin-bottom: 36px; }\
+}\
+@media (max-width: 600px) {\
+  .gl-inner { padding: 70px 16px 80px; }\
+  .gl-grid {\
+    grid-template-columns: 1fr 1fr;\
+    grid-auto-rows: 160px;\
+  }\
+  .gl-item.wide { grid-column: span 2; }\
+  .gl-lb-prev { left: 8px; }\
+  .gl-lb-next { right: 8px; }\
+}\
+@media (prefers-reduced-motion: reduce) {\
+  .gl-item img, .gl-item-overlay, .gl-item-icon, .gl-lightbox { transition: none !important; }\
+  .gl-item:hover img { transform: none; }\
+}";
+    var st = document.createElement("style");
+    st.id = styleId;
+    st.innerHTML = css;
+    document.head.appendChild(st);
+  }
+ 
+  /* --- HTML шапки --- */
+  var hl = C.headingLevel || "h2";
+  var words = C.heading.split(" ");
+  var firstWord = words[0];
+  var restWords = words.slice(1).join(" ");
+ 
+  var filtersHtml = "";
+  if (C.showFilters) {
+    filtersHtml = "<div class='gl-filters' role='group' aria-label='Фільтр галереї'>" +
+      "<button class='gl-filter-btn active' data-filter='all'>" + C.filterAll + "</button>";
+    for (var f = 0; f < C.filters.length; f++) {
+      filtersHtml += "<button class='gl-filter-btn' data-filter='" + C.filters[f] + "'>" + C.filters[f] + "</button>";
+    }
+    filtersHtml += "</div>";
+  }
+ 
+  var gridHtml = "";
+  for (var i = 0; i < C.photos.length; i++) {
+    var p = C.photos[i];
+    var wideClass = (p.size === "wide") ? " wide" : "";
+    gridHtml +=
+      "<div class='gl-item" + wideClass + "' data-index='" + i + "' data-category='" + p.category + "' tabindex='0' role='button' aria-label='Відкрити фото: " + p.title + "'>" +
+      "<img src='" + p.src + "' alt='" + p.alt + "' loading='lazy' decoding='async'/>" +
+      "<div class='gl-item-overlay' aria-hidden='true'>" +
+      "<span class='gl-item-category'>" + p.category + "</span>" +
+      "<span class='gl-item-title'>" + p.title + "</span>" +
+      "</div>" +
+      "<div class='gl-item-icon' aria-hidden='true'><svg viewBox='0 0 24 24'><path d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/></svg></div>" +
+      "</div>";
+  }
+ 
+  /* лайтбокс */
+  var lightboxHtml =
+    "<div class='gl-lightbox' id='gl-lightbox' role='dialog' aria-modal='true' aria-label='Перегляд фото'>" +
+    "<button class='gl-lb-close' id='gl-lb-close' aria-label='Закрити'><svg viewBox='0 0 24 24'><path d='M18 6L6 18M6 6l12 12'/></svg></button>" +
+    "<button class='gl-lb-prev' id='gl-lb-prev' aria-label='Попереднє фото'><svg viewBox='0 0 24 24'><polyline points='15 18 9 12 15 6'/></svg></button>" +
+    "<div class='gl-lb-img-wrap'>" +
+    "<img id='gl-lb-img' src='' alt=''/>" +
+    "<div class='gl-lb-caption' id='gl-lb-caption'></div>" +
+    "</div>" +
+    "<button class='gl-lb-next' id='gl-lb-next' aria-label='Наступне фото'><svg viewBox='0 0 24 24'><polyline points='9 18 15 12 9 6'/></svg></button>" +
+    "<div class='gl-lb-counter' id='gl-lb-counter'></div>" +
+    "</div>";
+ 
+  root.innerHTML =
+    "<div class='gl-inner'>" +
+    "<div class='gl-header'>" +
+    "<div class='gl-header-left'>" +
+    "<span class='gl-eyebrow'>" + C.eyebrow + "</span>" +
+    "<" + hl + " class='gl-heading'><span>" + firstWord + "</span>" + (restWords ? " " + restWords : "") + "</" + hl + ">" +
+    "</div>" +
+    "<p class='gl-subheading'>" + C.subheading + "</p>" +
+    "</div>" +
+    filtersHtml +
+    "<div class='gl-grid' id='gl-grid'>" + gridHtml + "</div>" +
+    "</div>" +
+    lightboxHtml;
+ 
+  /* --- Фільтрація --- */
+  function applyFilter(filter) {
+    currentFilter = filter;
+    visiblePhotos = [];
+    var items = root.querySelectorAll(".gl-item");
+    for (var k = 0; k < items.length; k++) {
+      var cat = items[k].getAttribute("data-category");
+      if (filter === "all" || cat === filter) {
+        items[k].classList.remove("hidden");
+        visiblePhotos.push(parseInt(items[k].getAttribute("data-index"), 10));
+      } else {
+        items[k].classList.add("hidden");
+      }
+    }
+    var btns = root.querySelectorAll(".gl-filter-btn");
+    for (var b = 0; b < btns.length; b++) {
+      btns[b].classList.toggle("active", btns[b].getAttribute("data-filter") === filter);
+    }
+  }
+ 
+  var filterBtns = root.querySelectorAll(".gl-filter-btn");
+  for (var fb = 0; fb < filterBtns.length; fb++) {
+    filterBtns[fb].addEventListener("click", function() {
+      applyFilter(this.getAttribute("data-filter"));
+    });
+  }
+  applyFilter("all");
+ 
+  /* --- Лайтбокс --- */
+  var lb = document.getElementById("gl-lightbox");
+  var lbImg = document.getElementById("gl-lb-img");
+  var lbCaption = document.getElementById("gl-lb-caption");
+  var lbCounter = document.getElementById("gl-lb-counter");
+ 
+  function openLightbox(photoIndex) {
+    var pos = visiblePhotos.indexOf(photoIndex);
+    if (pos === -1) pos = 0;
+    lightboxIndex = pos;
+    showLightboxPhoto();
+    lb.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("gl-lb-close").focus();
+  }
+ 
+  function closeLightbox() {
+    lb.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+ 
+  function showLightboxPhoto() {
+    var idx = visiblePhotos[lightboxIndex];
+    var p = C.photos[idx];
+    lbImg.style.opacity = "0";
+    setTimeout(function() {
+      lbImg.src = p.src;
+      lbImg.alt = p.alt;
+      lbCaption.textContent = p.title + " — " + p.category;
+      lbCounter.textContent = (lightboxIndex + 1) + " / " + visiblePhotos.length;
+      lbImg.style.opacity = "1";
+    }, 150);
+  }
+ 
+  function prevPhoto() {
+    lightboxIndex = (lightboxIndex - 1 + visiblePhotos.length) % visiblePhotos.length;
+    showLightboxPhoto();
+  }
+ 
+  function nextPhoto() {
+    lightboxIndex = (lightboxIndex + 1) % visiblePhotos.length;
+    showLightboxPhoto();
+  }
+ 
+  document.getElementById("gl-lb-close").addEventListener("click", closeLightbox);
+  document.getElementById("gl-lb-prev").addEventListener("click", prevPhoto);
+  document.getElementById("gl-lb-next").addEventListener("click", nextPhoto);
+ 
+  lb.addEventListener("click", function(e) {
+    if (e.target === lb) closeLightbox();
+  });
+ 
+  document.addEventListener("keydown", function(e) {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") prevPhoto();
+    if (e.key === "ArrowRight") nextPhoto();
+  });
+ 
+  var gridItems = root.querySelectorAll(".gl-item");
+  for (var gi = 0; gi < gridItems.length; gi++) {
+    (function(el) {
+      el.addEventListener("click", function() {
+        openLightbox(parseInt(el.getAttribute("data-index"), 10));
+      });
+      el.addEventListener("keydown", function(e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openLightbox(parseInt(el.getAttribute("data-index"), 10));
+        }
+      });
+    })(gridItems[gi]);
+  }
+ 
+  /* --- Scroll-анімація --- */
+  (function() {
+    var headerLeft = root.querySelector(".gl-header-left");
+    var headerRight = root.querySelector(".gl-subheading");
+    var filters = root.querySelector(".gl-filters");
+    var items = root.querySelectorAll(".gl-item");
+ 
+    var fadeEls = [];
+    if (headerLeft) fadeEls.push({ el: headerLeft, delay: 0 });
+    if (headerRight) fadeEls.push({ el: headerRight, delay: 100 });
+    if (filters) fadeEls.push({ el: filters, delay: 160 });
+    for (var n = 0; n < items.length; n++) {
+      fadeEls.push({ el: items[n], delay: 200 + n * 60 });
+    }
+ 
+    fadeEls.forEach(function(item) {
+      item.el.style.opacity = "0";
+      item.el.style.transform = "translateY(20px)";
+      item.el.style.transition = "opacity 0.55s ease, transform 0.55s ease";
+    });
+ 
+    if (!("IntersectionObserver" in window)) {
+      fadeEls.forEach(function(item) {
+        item.el.style.opacity = "1";
+        item.el.style.transform = "none";
+      });
+      return;
+    }
+ 
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        var delay = parseInt(el.getAttribute("data-anim-delay") || "0", 10);
+        setTimeout(function() {
+          el.style.opacity = "1";
+          el.style.transform = "translateY(0)";
+        }, delay);
+        observer.unobserve(el);
+      });
+    }, { threshold: 0.08 });
+ 
+    fadeEls.forEach(function(item) {
+      item.el.setAttribute("data-anim-delay", String(item.delay));
+      observer.observe(item.el);
+    });
+  })();
+ 
+})();
+</script>
+
+<section id="reno-rev">
+ 
+<style id="reno-rev-fonts"></style>
+ 
+<style>
+/* ===================== RESET ===================== */
+#reno-rev *,
+#reno-rev *::before,
+#reno-rev *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+ 
+/* ===================== SECTION ===================== */
+#reno-rev {
+  width: 100%;
+  padding: 100px 0 110px;
+  overflow: hidden;
+}
+ 
+/* ===================== INNER ===================== */
+#reno-rev .rr-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+ 
+/* ===================== HEADER ===================== */
+#reno-rev .rr-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 64px;
+}
+ 
+#reno-rev .rr-header-left {}
+ 
+#reno-rev .rr-eyebrow {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+ 
+#reno-rev .rr-heading {
+  font-size: clamp(28px, 3.8vw, 50px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+ 
+/* ===================== NAV ARROWS ===================== */
+#reno-rev .rr-nav {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+  padding-bottom: 6px;
+}
+ 
+#reno-rev .rr-arrow {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border-width: 1px;
+  border-style: solid;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.22s ease, transform 0.18s ease;
+  flex-shrink: 0;
+}
+ 
+#reno-rev .rr-arrow:hover {
+  transform: scale(1.08);
+}
+ 
+#reno-rev .rr-arrow svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+ 
+/* ===================== TRACK ===================== */
+#reno-rev .rr-track-wrap {
+  overflow: hidden;
+}
+ 
+#reno-rev .rr-track {
+  display: flex;
+  gap: 24px;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+ 
+/* ===================== CARD ===================== */
+#reno-rev .rr-card {
+  flex: 0 0 calc((100% - 48px) / 3);
+  border-radius: 4px;
+  padding: 40px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+ 
+#reno-rev .rr-card.rr-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+ 
+/* ===================== QUOTE MARK ===================== */
+#reno-rev .rr-quote-mark {
+  font-size: 64px;
+  line-height: 0.6;
+  font-weight: 700;
+  opacity: 0.18;
+  user-select: none;
+  display: block;
+  margin-bottom: 4px;
+}
+ 
+/* ===================== STARS ===================== */
+#reno-rev .rr-stars {
+  display: flex;
+  gap: 3px;
+  font-size: 14px;
+}
+ 
+/* ===================== TEXT ===================== */
+#reno-rev .rr-text {
+  font-size: clamp(14px, 1.3vw, 16px);
+  line-height: 1.72;
+  flex-grow: 1;
+}
+ 
+/* ===================== AUTHOR ===================== */
+#reno-rev .rr-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 20px;
+  border-top-width: 1px;
+  border-top-style: solid;
+}
+ 
+#reno-rev .rr-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: rgba(196,156,97,0.2);
+}
+ 
+#reno-rev .rr-avatar-init {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+ 
+#reno-rev .rr-name {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+ 
+#reno-rev .rr-meta {
+  font-size: 12px;
+  opacity: 0.6;
+  margin-top: 2px;
+}
+ 
+/* ===================== DOTS ===================== */
+#reno-rev .rr-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 48px;
+}
+ 
+#reno-rev .rr-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+ 
+#reno-rev .rr-dot.rr-dot-active {
+  width: 22px;
+  border-radius: 3px;
+}
+ 
+/* ===================== REDUCED MOTION ===================== */
+@media (prefers-reduced-motion: reduce) {
+  #reno-rev .rr-track { transition: none !important; }
+  #reno-rev .rr-card  { opacity: 1 !important; transform: none !important; transition: none !important; }
+  #reno-rev .rr-arrow { transition: none !important; }
+  #reno-rev .rr-dot   { transition: none !important; }
+}
+ 
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 900px) {
+  #reno-rev .rr-card {
+    flex: 0 0 calc((100% - 24px) / 2);
+  }
+}
+ 
+@media (max-width: 600px) {
+  #reno-rev {
+    padding: 72px 0 80px;
+  }
+  #reno-rev .rr-inner {
+    padding: 0 20px;
+  }
+  #reno-rev .rr-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  #reno-rev .rr-card {
+    flex: 0 0 85vw;
+    padding: 28px 24px;
+  }
+}
+</style>
+ 
+<div class="rr-inner">
+ 
+  <div class="rr-header">
+    <div class="rr-header-left">
+      <span class="rr-eyebrow" id="rrEyebrow"></span>
+      <h2 class="rr-heading" id="rrHeading"></h2>
+    </div>
+    <div class="rr-nav" id="rrNav">
+      <button class="rr-arrow" id="rrPrev" aria-label="Попередній відгук">
+        <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M11 14L6 9L11 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <button class="rr-arrow" id="rrNext" aria-label="Наступний відгук">
+        <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M7 4L12 9L7 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+ 
+  <div class="rr-track-wrap">
+    <div class="rr-track" id="rrTrack"></div>
+  </div>
+ 
+  <div class="rr-dots" id="rrDots"></div>
+ 
+</div>
+ 
+<script>
+(function () {
+ 
+  /* ========================================================
+     CONFIG — ЗМІНЮЙТЕ ТІЛЬКИ ТУТ
+     ======================================================== */
+  var CONFIG = {
+ 
+    /* --- ЗАГОЛОВОК --- */
+    headingLevel: "h2",                    /* ЗМІНИТИ: "h2" бо не перший блок */
+    eyebrow:  "Вiдгуки клiєнтiв",         /* ЗМІНИТИ */
+    heading:  "Що кажуть тi, хто вже живе в оновленому домi", /* ЗМІНИТИ */
+ 
+    /* --- ВІДГУКИ ---
+       photo: посилання на фото або "" — тодi покажемо iнiцiали
+       alt:   SEO alt-текст для фото
+       stars: вiд 1 до 5
+    */
+    reviews: [
+      {
+        text:   "Зробили ремонт у трикiмнатнiй квартирi за 3 мiсяцi. Менеджер на зв'язку щодня, жодного разу не пiдвели по строках. Пiдсумкова сума вийшла рiвно по кошторису — для мене це було головним критерiєм.",
+        name:   "Олена Коваленко",
+        meta:   "Квартира 87 м², Київ",
+        photo:  "",
+        alt:    "",
+        stars:  5
+      },
+      {
+        text:   "Спочатку переживав — великий пiдряд, багато грошей. Але все вiдпрацювали чисто. 3D-проект зекономив купу нервiв: ще до ремонту побачив, де що стоятиме, i змiнив планування на свiй розсуд.",
+        name:   "Максим Бондар",
+        meta:   "Будинок 160 м², Буча",
+        photo:  "",
+        alt:    "",
+        stars:  5
+      },
+      {
+        text:   "Вiдгук через рiк пiсля здачi: нiчого не вiдпало, не потрiскалось, не пофарбувалось. Прийшли за гарантiєю — одну дрiбницю по плитцi замiнили безкоштовно i без зайвих питань.",
+        name:   "Iрина Мельник",
+        meta:   "Квартира 64 м², Вiнниця",
+        photo:  "",
+        alt:    "",
+        stars:  5
+      },
+      {
+        text:   "Вибирали мiж трьома компанiями. Тут єдинi, хто приїхав на замiр i через день дав детальний кошторис по кожнiй позицiї. Рiвень довiри одразу виявився вищим.",
+        name:   "Андрiй Ткаченко",
+        meta:   "Офiс 210 м², Вiнниця",
+        photo:  "",
+        alt:    "",
+        stars:  5
+      },
+      {
+        text:   "Дизайнер врахувала всi моi побажання i запропонувала рiшення, про якi я б сама не подумала. Свiтло, зонування, матерiали — все склалось в єдину картинку. Дуже задоволена результатом.",
+        name:   "Наталiя Савченко",
+        meta:   "Квартира 55 м², Київ",
+        photo:  "",
+        alt:    "",
+        stars:  5
+      }
+    ],
+ 
+    /* --- КОЛЬОРИ --- */
+    colorBg:          "#151210",           /* ЗМІНИТИ: фон секцiї */
+    colorEyebrow:     "#c49c61",           /* ЗМІНИТИ: колiр eyebrow */
+    colorHeading:     "#f5f0e8",           /* ЗМІНИТИ: колiр заголовку */
+    colorCardBg:      "#1e1a17",           /* ЗМІНИТИ: фон картки вiдгуку */
+    colorCardBorder:  "rgba(245,240,232,0.07)", /* ЗМІНИТИ: межа картки (можна "transparent") */
+    colorQuoteMark:   "#c49c61",           /* ЗМІНИТИ: колiр великих лапок */
+    colorStars:       "#c49c61",           /* ЗМІНИТИ: колiр зiрок */
+    colorText:        "rgba(245,240,232,0.82)", /* ЗМІНИТИ: колiр тексту вiдгуку */
+    colorName:        "#f5f0e8",           /* ЗМІНИТИ: колiр iменi автора */
+    colorMeta:        "rgba(245,240,232,0.5)",  /* ЗМІНИТИ: колiр мета-iнфо */
+    colorAuthorLine:  "rgba(245,240,232,0.1)",  /* ЗМІНИТИ: лiнiя над автором */
+    colorAvatarBg:    "rgba(196,156,97,0.2)",   /* ЗМІНИТИ: фон аватара (iнiцiали) */
+    colorAvatarText:  "#c49c61",           /* ЗМІНИТИ: колiр iнiцiалiв */
+    colorArrowBorder: "rgba(245,240,232,0.2)",  /* ЗМІНИТИ: рамка стрiлок */
+    colorArrowIcon:   "#f5f0e8",           /* ЗМІНИТИ: колiр iконки стрiлки */
+    colorArrowHoverBg:"#c49c61",           /* ЗМІНИТИ: фон стрiлки при наведеннi */
+    colorArrowHoverIcon: "#151210",        /* ЗМІНИТИ: колiр iконки стрiлки при наведеннi */
+    colorDotInactive: "rgba(245,240,232,0.2)",  /* ЗМІНИТИ: колiр неактивної крапки */
+    colorDotActive:   "#c49c61",           /* ЗМІНИТИ: колiр активної крапки */
+ 
+    /* --- ШРИФТИ (Google Fonts) --- */
+    fontHeading:    "Cormorant Garamond",  /* ЗМІНИТИ */
+    fontBody:       "Inter",              /* ЗМІНИТИ */
+    fontHeadingUrl: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap", /* ЗМІНИТИ */
+    fontBodyUrl:    "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"           /* ЗМІНИТИ */
+  };
+  /* ========================================================
+     КІНЕЦЬ CONFIG
+     ======================================================== */
+ 
+ 
+  /* --- Шрифти --- */
+  var fontStyle = document.getElementById('reno-rev-fonts');
+  fontStyle.textContent =
+    '@import url("' + CONFIG.fontHeadingUrl + '");\n' +
+    '@import url("' + CONFIG.fontBodyUrl + '");';
+ 
+  var fH = '"' + CONFIG.fontHeading + '", serif';
+  var fB = '"' + CONFIG.fontBody + '", sans-serif';
+ 
+  /* --- Секція --- */
+  var section = document.getElementById('reno-rev');
+  section.style.backgroundColor = CONFIG.colorBg;
+ 
+  /* --- Eyebrow --- */
+  var eyebrow = document.getElementById('rrEyebrow');
+  eyebrow.textContent    = CONFIG.eyebrow;
+  eyebrow.style.color    = CONFIG.colorEyebrow;
+  eyebrow.style.fontFamily = fB;
+ 
+  /* --- Heading --- */
+  var headingEl = document.getElementById('rrHeading');
+  var tag = (CONFIG.headingLevel || 'h2').toLowerCase();
+  if (headingEl.tagName.toLowerCase() !== tag) {
+    var newH = document.createElement(tag);
+    newH.className = headingEl.className;
+    newH.id = headingEl.id;
+    headingEl.parentNode.replaceChild(newH, headingEl);
+    headingEl = newH;
+  }
+  headingEl.textContent    = CONFIG.heading;
+  headingEl.style.color    = CONFIG.colorHeading;
+  headingEl.style.fontFamily = fH;
+ 
+  /* --- Стрілки --- */
+  var prevBtn = document.getElementById('rrPrev');
+  var nextBtn = document.getElementById('rrNext');
+ 
+  function styleArrow(btn) {
+    btn.style.borderColor = CONFIG.colorArrowBorder;
+    btn.style.color       = CONFIG.colorArrowIcon;
+    btn.addEventListener('mouseenter', function () {
+      btn.style.backgroundColor = CONFIG.colorArrowHoverBg;
+      btn.style.color           = CONFIG.colorArrowHoverIcon;
+      btn.style.borderColor     = CONFIG.colorArrowHoverBg;
+    });
+    btn.addEventListener('mouseleave', function () {
+      btn.style.backgroundColor = 'transparent';
+      btn.style.color           = CONFIG.colorArrowIcon;
+      btn.style.borderColor     = CONFIG.colorArrowBorder;
+    });
+  }
+  styleArrow(prevBtn);
+  styleArrow(nextBtn);
+ 
+  /* --- Картки --- */
+  var track  = document.getElementById('rrTrack');
+  var dotsEl = document.getElementById('rrDots');
+ 
+  /* Скiльки карток видно одночасно залежно вiд ширини */
+  function getVisible() {
+    var w = window.innerWidth;
+    if (w <= 600) return 1;
+    if (w <= 900) return 2;
+    return 3;
+  }
+ 
+  var cards = [];
+ 
+  CONFIG.reviews.forEach(function (r, i) {
+    var card = document.createElement('div');
+    card.className = 'rr-card';
+    card.style.backgroundColor = CONFIG.colorCardBg;
+    card.style.border = '1px solid ' + CONFIG.colorCardBorder;
+ 
+    /* Лапки */
+    var qm = document.createElement('span');
+    qm.className   = 'rr-quote-mark';
+    qm.textContent = '\u201C';
+    qm.style.color      = CONFIG.colorQuoteMark;
+    qm.style.fontFamily = fH;
+    card.appendChild(qm);
+ 
+    /* Зiрки */
+    var stars = document.createElement('div');
+    stars.className = 'rr-stars';
+    var count = Math.max(1, Math.min(5, r.stars || 5));
+    for (var s = 0; s < 5; s++) {
+      var star = document.createElement('span');
+      star.textContent = s < count ? '\u2605' : '\u2606';
+      star.style.color = s < count ? CONFIG.colorStars : 'rgba(196,156,97,0.25)';
+      stars.appendChild(star);
+    }
+    card.appendChild(stars);
+ 
+    /* Текст */
+    var txt = document.createElement('p');
+    txt.className    = 'rr-text';
+    txt.textContent  = r.text;
+    txt.style.color      = CONFIG.colorText;
+    txt.style.fontFamily = fB;
+    card.appendChild(txt);
+ 
+    /* Автор */
+    var author = document.createElement('div');
+    author.className = 'rr-author';
+    author.style.borderTopColor = CONFIG.colorAuthorLine;
+ 
+    if (r.photo) {
+      var img = document.createElement('img');
+      img.className = 'rr-avatar';
+      img.src = r.photo;
+      img.alt = r.alt || r.name;
+      img.loading = 'lazy';
+      author.appendChild(img);
+    } else {
+      var initDiv = document.createElement('div');
+      initDiv.className  = 'rr-avatar-init';
+      initDiv.style.backgroundColor = CONFIG.colorAvatarBg;
+      initDiv.style.color           = CONFIG.colorAvatarText;
+      initDiv.style.fontFamily      = fB;
+      /* Першi лiтери iменi та прiзвища */
+      var parts = (r.name || '').split(' ');
+      initDiv.textContent = (parts[0] ? parts[0][0] : '') + (parts[1] ? parts[1][0] : '');
+      author.appendChild(initDiv);
+    }
+ 
+    var info = document.createElement('div');
+    var name = document.createElement('div');
+    name.className   = 'rr-name';
+    name.textContent = r.name;
+    name.style.color      = CONFIG.colorName;
+    name.style.fontFamily = fB;
+ 
+    var meta = document.createElement('div');
+    meta.className   = 'rr-meta';
+    meta.textContent = r.meta;
+    meta.style.color      = CONFIG.colorMeta;
+    meta.style.fontFamily = fB;
+ 
+    info.appendChild(name);
+    info.appendChild(meta);
+    author.appendChild(info);
+    card.appendChild(author);
+ 
+    track.appendChild(card);
+    cards.push(card);
+  });
+ 
+  /* --- Слайдер --- */
+  var current = 0;
+ 
+  function totalSlides() {
+    return Math.max(1, CONFIG.reviews.length - getVisible() + 1);
+  }
+ 
+  function buildDots() {
+    dotsEl.innerHTML = '';
+    var total = totalSlides();
+    for (var d = 0; d < total; d++) {
+      var dot = document.createElement('button');
+      dot.className  = 'rr-dot' + (d === current ? ' rr-dot-active' : '');
+      dot.style.backgroundColor = d === current ? CONFIG.colorDotActive : CONFIG.colorDotInactive;
+      dot.setAttribute('aria-label', 'Вiдгук ' + (d + 1));
+      (function (idx) {
+        dot.addEventListener('click', function () { goTo(idx); });
+      })(d);
+      dotsEl.appendChild(dot);
+    }
+  }
+ 
+  function updateCardWidth() {
+    var vis   = getVisible();
+    var gap   = 24;
+    var total = CONFIG.reviews.length;
+    cards.forEach(function (c) {
+      c.style.flex = '0 0 calc((100% - ' + (gap * (vis - 1)) + 'px) / ' + vis + ')';
+    });
+  }
+ 
+  function goTo(idx) {
+    var total = totalSlides();
+    current = Math.max(0, Math.min(idx, total - 1));
+ 
+    var vis  = getVisible();
+    var gap  = 24;
+    var cardW = (track.parentElement.offsetWidth - gap * (vis - 1)) / vis;
+    track.style.transform = 'translateX(-' + (current * (cardW + gap)) + 'px)';
+ 
+    buildDots();
+  }
+ 
+  prevBtn.addEventListener('click', function () { goTo(current - 1); });
+  nextBtn.addEventListener('click', function () { goTo(current + 1); });
+ 
+  /* Свайп на мобiльних */
+  var touchStartX = 0;
+  track.addEventListener('touchstart', function (e) {
+    touchStartX = e.touches[0].clientX;
+  }, { passive: true });
+  track.addEventListener('touchend', function (e) {
+    var diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) { goTo(current + (diff > 0 ? 1 : -1)); }
+  }, { passive: true });
+ 
+  /* Resize */
+  var resizeTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      updateCardWidth();
+      if (current >= totalSlides()) { current = totalSlides() - 1; }
+      goTo(current);
+    }, 150);
+  });
+ 
+  /* --- Intersection Observer (reveal) --- */
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) {
+        cards.forEach(function (c, i) {
+          setTimeout(function () { c.classList.add('rr-visible'); }, i * 80);
+        });
+        obs.disconnect();
+      }
+    }, { threshold: 0.1 });
+    obs.observe(track);
+  } else {
+    cards.forEach(function (c) { c.classList.add('rr-visible'); });
+  }
+ 
+  /* --- Init --- */
+  updateCardWidth();
+  buildDots();
+ 
+})();
+</script>
+ 
+</section>
+
+<section id="reno-contact">
+ 
+<style id="reno-contact-fonts"></style>
+ 
+<style>
+/* ===================== RESET ===================== */
+#reno-contact *,
+#reno-contact *::before,
+#reno-contact *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+ 
+/* ===================== SECTION ===================== */
+#reno-contact {
+  width: 100%;
+  padding: 100px 0 110px;
+}
+ 
+/* ===================== INNER ===================== */
+#reno-contact .rc-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+ 
+/* ===================== LEFT COL ===================== */
+#reno-contact .rc-eyebrow {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+ 
+#reno-contact .rc-heading {
+  font-size: clamp(28px, 3.6vw, 50px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+ 
+#reno-contact .rc-lead {
+  font-size: clamp(14px, 1.3vw, 16px);
+  line-height: 1.72;
+  margin-bottom: 48px;
+}
+ 
+/* ===================== CONTACT ITEMS ===================== */
+#reno-contact .rc-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+ 
+#reno-contact .rc-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 0;
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  text-decoration: none;
+  transition: gap 0.22s ease;
+}
+ 
+#reno-contact .rc-contact-item:first-child {
+  border-top-width: 1px;
+  border-top-style: solid;
+}
+ 
+#reno-contact .rc-contact-item:hover {
+  gap: 24px;
+}
+ 
+#reno-contact .rc-contact-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+}
+ 
+#reno-contact .rc-contact-item:hover .rc-contact-icon {
+  transform: scale(1.1);
+}
+ 
+#reno-contact .rc-contact-icon svg {
+  width: 18px;
+  height: 18px;
+}
+ 
+#reno-contact .rc-contact-info {}
+ 
+#reno-contact .rc-contact-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.5;
+  margin-bottom: 3px;
+}
+ 
+#reno-contact .rc-contact-value {
+  font-size: clamp(14px, 1.3vw, 16px);
+  font-weight: 500;
+}
+ 
+/* ===================== RIGHT COL — FORM ===================== */
+#reno-contact .rc-form-wrap {
+  border-radius: 6px;
+  padding: 48px 44px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease 0.2s, transform 0.6s ease 0.2s;
+}
+ 
+#reno-contact .rc-form-wrap.rc-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+ 
+#reno-contact .rc-form-title {
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 28px;
+}
+ 
+/* ===================== FIELDS ===================== */
+#reno-contact .rc-field {
+  margin-bottom: 16px;
+}
+ 
+#reno-contact .rc-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+  opacity: 0.6;
+}
+ 
+#reno-contact .rc-input,
+#reno-contact .rc-textarea {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 3px;
+  border-width: 1px;
+  border-style: solid;
+  background: transparent;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  appearance: none;
+  -webkit-appearance: none;
+}
+ 
+#reno-contact .rc-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+ 
+#reno-contact .rc-input:focus,
+#reno-contact .rc-textarea:focus {
+  box-shadow: 0 0 0 3px rgba(196,156,97,0.18);
+}
+ 
+/* ===================== SUBMIT ===================== */
+#reno-contact .rc-submit {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+ 
+#reno-contact .rc-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(196,156,97,0.3);
+}
+ 
+#reno-contact .rc-submit:active {
+  transform: translateY(0);
+}
+ 
+#reno-contact .rc-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+ 
+/* ===================== SUCCESS STATE ===================== */
+#reno-contact .rc-success {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+  padding: 40px 0;
+}
+ 
+#reno-contact .rc-success.rc-show {
+  display: flex;
+}
+ 
+#reno-contact .rc-success-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+ 
+#reno-contact .rc-success-icon svg {
+  width: 26px;
+  height: 26px;
+}
+ 
+#reno-contact .rc-success-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+ 
+#reno-contact .rc-success-sub {
+  font-size: 14px;
+  line-height: 1.6;
+  opacity: 0.65;
+}
+ 
+/* ===================== POLICY ===================== */
+#reno-contact .rc-policy {
+  font-size: 11px;
+  line-height: 1.6;
+  opacity: 0.45;
+  margin-top: 14px;
+  text-align: center;
+}
+ 
+#reno-contact .rc-policy a {
+  opacity: 1;
+  text-decoration: underline;
+}
+ 
+/* ===================== REDUCED MOTION ===================== */
+@media (prefers-reduced-motion: reduce) {
+  #reno-contact .rc-form-wrap {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  #reno-contact .rc-contact-item,
+  #reno-contact .rc-submit,
+  #reno-contact .rc-contact-icon {
+    transition: none !important;
+  }
+}
+ 
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 860px) {
+  #reno-contact .rc-inner {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+}
+ 
+@media (max-width: 560px) {
+  #reno-contact {
+    padding: 72px 0 80px;
+  }
+  #reno-contact .rc-inner {
+    padding: 0 20px;
+  }
+  #reno-contact .rc-form-wrap {
+    padding: 32px 24px;
+  }
+}
+</style>
+ 
+<div class="rc-inner" id="rcInner">
+ 
+  <!-- Лiва колонка -->
+  <div class="rc-left">
+    <span class="rc-eyebrow" id="rcEyebrow"></span>
+    <h2 class="rc-heading" id="rcHeading"></h2>
+    <p class="rc-lead" id="rcLead"></p>
+    <div class="rc-contacts" id="rcContacts"></div>
+  </div>
+ 
+  <!-- Права колонка — форма -->
+  <div class="rc-form-wrap" id="rcFormWrap">
+    <div id="rcFormInner">
+      <p class="rc-form-title" id="rcFormTitle"></p>
+      <div id="rcFields"></div>
+      <button class="rc-submit" id="rcSubmit" type="button"></button>
+      <p class="rc-policy" id="rcPolicy"></p>
+    </div>
+    <div class="rc-success" id="rcSuccess">
+      <div class="rc-success-icon" id="rcSuccessIcon">
+        <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 13.5L10.5 19L21 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <p class="rc-success-title" id="rcSuccessTitle"></p>
+      <p class="rc-success-sub" id="rcSuccessSub"></p>
+    </div>
+  </div>
+ 
+</div>
+ 
+<script>
+(function () {
+ 
+  /* ========================================================
+     CONFIG — ЗМІНЮЙТЕ ТІЛЬКИ ТУТ
+     ======================================================== */
+  var CONFIG = {
+ 
+    /* --- ЗАГОЛОВОК --- */
+    headingLevel: "h2",                        /* ЗМІНИТИ: "h2" — не перший блок */
+    eyebrow:  "Зв'язатися з нами",             /* ЗМІНИТИ */
+    heading:  "Розрахуємо вартiсть за 1 день", /* ЗМІНИТИ */
+    lead:     "Залиште заявку — менеджер зв'яжеться з вами протягом 2 годин, уточнить деталi та надiшле попереднiй кошторис безкоштовно.", /* ЗМІНИТИ */
+ 
+    /* --- КОНТАКТИ (можна додавати/прибирати) ---
+       type:  "phone" | "email" | "address" | "telegram" | "instagram"
+       label: пiдпис над значенням
+       value: текст що показується
+       href:  посилання (tel:, mailto:, https://...)
+    */
+    contacts: [
+      { type: "phone",     label: "Телефон",   value: "+38 (067) 000-00-00",    href: "tel:+380670000000" },   /* ЗМІНИТИ */
+      { type: "email",     label: "Email",     value: "info@renomaster.ua",      href: "mailto:info@renomaster.ua" }, /* ЗМІНИТИ */
+      { type: "telegram",  label: "Telegram",  value: "@renomaster",             href: "https://t.me/renomaster" },  /* ЗМІНИТИ */
+      { type: "address",   label: "Адреса",    value: "вул. Соборна 12, Вiнниця", href: "https://maps.google.com" }  /* ЗМІНИТИ */
+    ],
+ 
+    /* --- ФОРМА --- */
+    formTitle:    "Безкоштовна консультацiя",  /* ЗМІНИТИ: заголовок форми */
+    formAction:   "",                           /* ЗМІНИТИ: URL ендпоiнту (або "" для demo-режиму) */
+    submitText:   "Надiслати заявку",           /* ЗМІНИТИ: текст кнопки */
+    policyText:   "Надсилаючи форму, ви погоджуєтесь з",  /* ЗМІНИТИ */
+    policyLink:   "/privacy",                   /* ЗМІНИТИ: посилання на полiтику */
+    policyLinkText: "полiтикою конфiденцiйностi", /* ЗМІНИТИ */
+ 
+    /* --- ПОЛЯ ФОРМИ (можна додавати/прибирати) ---
+       id:          унiкальний iдентифiкатор поля
+       label:       пiдпис
+       type:        "text" | "tel" | "email" | "textarea"
+       placeholder: текст-пiдказка
+       required:    true | false
+    */
+    fields: [
+      { id: "rc_name",    label: "Ваше iм'я",      type: "text",     placeholder: "Олена",              required: true  }, /* ЗМІНИТИ */
+      { id: "rc_phone",   label: "Телефон",         type: "tel",      placeholder: "+38 (0__) ___-__-__", required: true  }, /* ЗМІНИТИ */
+      { id: "rc_area",    label: "Площа об'єкту",   type: "text",     placeholder: "напр. 80 м²",        required: false }, /* ЗМІНИТИ */
+      { id: "rc_comment", label: "Коментар",        type: "textarea", placeholder: "Коротко про завдання...", required: false } /* ЗМІНИТИ */
+    ],
+ 
+    /* --- ПОВIДОМЛЕННЯ ПIСЛЯ ВIДПРАВКИ --- */
+    successTitle: "Заявку отримано",            /* ЗМІНИТИ */
+    successSub:   "Менеджер зв'яжеться з вами протягом 2 годин у робочий час.", /* ЗМІНИТИ */
+ 
+    /* --- КОЛЬОРИ --- */
+    colorBg:             "#f7f4ee",             /* ЗМІНИТИ: фон секцiї */
+    colorEyebrow:        "#c49c61",             /* ЗМІНИТИ */
+    colorHeading:        "#151210",             /* ЗМІНИТИ */
+    colorLead:           "#4a4540",             /* ЗМІНИТИ */
+    colorContactBorder:  "rgba(21,18,16,0.12)", /* ЗМІНИТИ: лiнiї мiж контактами */
+    colorContactValue:   "#151210",             /* ЗМІНИТИ: текст контактiв */
+    colorContactLabel:   "#4a4540",             /* ЗМІНИТИ: пiдпис контактiв */
+    colorIconBg:         "rgba(196,156,97,0.15)", /* ЗМІНИТИ: фон кружка iконки */
+    colorIconStroke:     "#c49c61",             /* ЗМІНИТИ: колiр SVG iконки */
+    colorFormBg:         "#151210",             /* ЗМІНИТИ: фон форми */
+    colorFormTitle:      "#f5f0e8",             /* ЗМІНИТИ: заголовок форми */
+    colorLabel:          "#f5f0e8",             /* ЗМІНИТИ: пiдписи полiв */
+    colorInput:          "rgba(245,240,232,0.07)", /* ЗМІНИТИ: фон полiв вводу */
+    colorInputBorder:    "rgba(245,240,232,0.15)", /* ЗМІНИТИ: рамка полiв */
+    colorInputFocus:     "#c49c61",             /* ЗМІНИТИ: рамка при фокусi */
+    colorInputText:      "#f5f0e8",             /* ЗМІНИТИ: текст у полях */
+    colorInputPlaceholder: "rgba(245,240,232,0.35)", /* ЗМІНИТИ: placeholder */
+    colorSubmitBg:       "#c49c61",             /* ЗМІНИТИ: фон кнопки */
+    colorSubmitText:     "#151210",             /* ЗМІНИТИ: текст кнопки */
+    colorPolicy:         "rgba(245,240,232,0.4)", /* ЗМІНИТИ: текст полiтики */
+    colorPolicyLink:     "#c49c61",             /* ЗМІНИТИ: посилання полiтики */
+    colorSuccessIconBg:  "rgba(196,156,97,0.18)", /* ЗМІНИТИ: фон iконки успiху */
+    colorSuccessIcon:    "#c49c61",             /* ЗМІНИТИ: колiр галочки */
+    colorSuccessTitle:   "#f5f0e8",             /* ЗМІНИТИ */
+    colorSuccessSub:     "rgba(245,240,232,0.6)", /* ЗМІНИТИ */
+ 
+    /* --- ШРИФТИ --- */
+    fontHeading:    "Cormorant Garamond",       /* ЗМІНИТИ */
+    fontBody:       "Inter",                   /* ЗМІНИТИ */
+    fontHeadingUrl: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap", /* ЗМІНИТИ */
+    fontBodyUrl:    "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"           /* ЗМІНИТИ */
+  };
+  /* ========================================================
+     КІНЕЦЬ CONFIG
+     ======================================================== */
+ 
+ 
+  /* --- Шрифти --- */
+  var fs = document.getElementById('reno-contact-fonts');
+  fs.textContent =
+    '@import url("' + CONFIG.fontHeadingUrl + '");\n' +
+    '@import url("' + CONFIG.fontBodyUrl + '");';
+  var fH = '"' + CONFIG.fontHeading + '", serif';
+  var fB = '"' + CONFIG.fontBody + '", sans-serif';
+ 
+  /* --- Секцiя --- */
+  var section = document.getElementById('reno-contact');
+  section.style.backgroundColor = CONFIG.colorBg;
+ 
+  /* --- Eyebrow --- */
+  var eyebrow = document.getElementById('rcEyebrow');
+  eyebrow.textContent  = CONFIG.eyebrow;
+  eyebrow.style.color  = CONFIG.colorEyebrow;
+  eyebrow.style.fontFamily = fB;
+ 
+  /* --- Heading --- */
+  var headingEl = document.getElementById('rcHeading');
+  var tag = (CONFIG.headingLevel || 'h2').toLowerCase();
+  if (headingEl.tagName.toLowerCase() !== tag) {
+    var newH = document.createElement(tag);
+    newH.className = headingEl.className; newH.id = headingEl.id;
+    headingEl.parentNode.replaceChild(newH, headingEl);
+    headingEl = newH;
+  }
+  headingEl.textContent  = CONFIG.heading;
+  headingEl.style.color  = CONFIG.colorHeading;
+  headingEl.style.fontFamily = fH;
+ 
+  /* --- Lead --- */
+  var lead = document.getElementById('rcLead');
+  lead.textContent  = CONFIG.lead;
+  lead.style.color  = CONFIG.colorLead;
+  lead.style.fontFamily = fB;
+ 
+  /* --- SVG iконки --- */
+  var ICONS = {
+    phone: '<svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 3.5C3 3.5 3 7 5.5 9.5C8 12 11.5 13 13.5 13L16.5 10L13.5 8L12 9.5C12 9.5 10.5 9 8.5 7C6.5 5 6 3.5 6 3.5L3 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+    email: '<svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="4" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M2 7L10 12L18 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+    address: '<svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 2C7.24 2 5 4.24 5 7C5 10.75 10 18 10 18C10 18 15 10.75 15 7C15 4.24 12.76 2 10 2Z" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="7" r="2" stroke="currentColor" stroke-width="1.5"/></svg>',
+    telegram: '<svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 9.5L17.5 3.5L12.5 17.5L9.5 12.5L2.5 9.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.5 12.5L12.5 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+    instagram: '<svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="16" height="16" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="14.5" cy="5.5" r="0.75" fill="currentColor"/></svg>'
+  };
+ 
+  /* --- Контакти --- */
+  var contactsWrap = document.getElementById('rcContacts');
+  var borderStyle = document.createElement('style');
+  borderStyle.textContent =
+    '#reno-contact .rc-contact-item { border-bottom-color: ' + CONFIG.colorContactBorder + '; }' +
+    '#reno-contact .rc-contact-item:first-child { border-top-color: ' + CONFIG.colorContactBorder + '; }';
+  document.head.appendChild(borderStyle);
+ 
+  CONFIG.contacts.forEach(function (c) {
+    var a = document.createElement('a');
+    a.className = 'rc-contact-item';
+    a.href = c.href || '#';
+    if (c.href && c.href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; }
+ 
+    var iconWrap = document.createElement('div');
+    iconWrap.className = 'rc-contact-icon';
+    iconWrap.style.backgroundColor = CONFIG.colorIconBg;
+    iconWrap.style.color = CONFIG.colorIconStroke;
+    iconWrap.innerHTML = ICONS[c.type] || ICONS.phone;
+ 
+    var info = document.createElement('div');
+    info.className = 'rc-contact-info';
+ 
+    var lbl = document.createElement('div');
+    lbl.className = 'rc-contact-label';
+    lbl.textContent = c.label;
+    lbl.style.color = CONFIG.colorContactLabel;
+    lbl.style.fontFamily = fB;
+ 
+    var val = document.createElement('div');
+    val.className = 'rc-contact-value';
+    val.textContent = c.value;
+    val.style.color = CONFIG.colorContactValue;
+    val.style.fontFamily = fB;
+ 
+    info.appendChild(lbl);
+    info.appendChild(val);
+    a.appendChild(iconWrap);
+    a.appendChild(info);
+    contactsWrap.appendChild(a);
+  });
+ 
+  /* --- Форма --- */
+  var formWrap  = document.getElementById('rcFormWrap');
+  var formInner = document.getElementById('rcFormInner');
+  var fieldsWrap = document.getElementById('rcFields');
+ 
+  formWrap.style.backgroundColor = CONFIG.colorFormBg;
+ 
+  var formTitle = document.getElementById('rcFormTitle');
+  formTitle.textContent  = CONFIG.formTitle;
+  formTitle.style.color  = CONFIG.colorFormTitle;
+  formTitle.style.fontFamily = fH;
+ 
+  /* Placeholder color через style */
+  var phStyle = document.createElement('style');
+  phStyle.textContent =
+    '#reno-contact .rc-input::placeholder, #reno-contact .rc-textarea::placeholder { color: ' + CONFIG.colorInputPlaceholder + '; }' +
+    '#reno-contact .rc-input:focus, #reno-contact .rc-textarea:focus { border-color: ' + CONFIG.colorInputFocus + '; }';
+  document.head.appendChild(phStyle);
+ 
+  /* Поля */
+  CONFIG.fields.forEach(function (f) {
+    var fieldDiv = document.createElement('div');
+    fieldDiv.className = 'rc-field';
+ 
+    var label = document.createElement('label');
+    label.className = 'rc-label';
+    label.setAttribute('for', f.id);
+    label.textContent = f.label + (f.required ? ' *' : '');
+    label.style.color = CONFIG.colorLabel;
+    label.style.fontFamily = fB;
+ 
+    var input;
+    if (f.type === 'textarea') {
+      input = document.createElement('textarea');
+      input.className = 'rc-textarea';
+      input.rows = 4;
+    } else {
+      input = document.createElement('input');
+      input.className = 'rc-input';
+      input.type = f.type;
+    }
+    input.id = f.id;
+    input.name = f.id;
+    input.placeholder = f.placeholder || '';
+    input.required = !!f.required;
+    input.style.backgroundColor = CONFIG.colorInput;
+    input.style.borderColor = CONFIG.colorInputBorder;
+    input.style.color = CONFIG.colorInputText;
+    input.style.fontFamily = fB;
+ 
+    fieldDiv.appendChild(label);
+    fieldDiv.appendChild(input);
+    fieldsWrap.appendChild(fieldDiv);
+  });
+ 
+  /* Кнопка */
+  var submitBtn = document.getElementById('rcSubmit');
+  submitBtn.textContent = CONFIG.submitText;
+  submitBtn.style.backgroundColor = CONFIG.colorSubmitBg;
+  submitBtn.style.color = CONFIG.colorSubmitText + ' !important';
+  submitBtn.style.setProperty('color', CONFIG.colorSubmitText, 'important');
+  submitBtn.style.fontFamily = fB;
+ 
+  /* Полiтика */
+  var policy = document.getElementById('rcPolicy');
+  policy.style.color = CONFIG.colorPolicy;
+  policy.style.fontFamily = fB;
+  if (CONFIG.policyText) {
+    policy.innerHTML =
+      CONFIG.policyText + ' <a href="' + CONFIG.policyLink + '" style="color:' + CONFIG.colorPolicyLink + '">' + CONFIG.policyLinkText + '</a>';
+  }
+ 
+  /* Success */
+  var successIcon  = document.getElementById('rcSuccessIcon');
+  var successTitle = document.getElementById('rcSuccessTitle');
+  var successSub   = document.getElementById('rcSuccessSub');
+  successIcon.style.backgroundColor = CONFIG.colorSuccessIconBg;
+  successIcon.style.color = CONFIG.colorSuccessIcon;
+  successTitle.textContent  = CONFIG.successTitle;
+  successTitle.style.color  = CONFIG.colorSuccessTitle;
+  successTitle.style.fontFamily = fH;
+  successSub.textContent  = CONFIG.successSub;
+  successSub.style.color  = CONFIG.colorSuccessSub;
+  successSub.style.fontFamily = fB;
+ 
+  /* --- Submit handler --- */
+  submitBtn.addEventListener('click', function () {
+    /* Валiдацiя */
+    var valid = true;
+    CONFIG.fields.forEach(function (f) {
+      if (f.required) {
+        var el = document.getElementById(f.id);
+        if (!el || !el.value.trim()) { valid = false; el && (el.style.borderColor = '#e05a5a'); }
+        else { el.style.borderColor = CONFIG.colorInputBorder; }
+      }
+    });
+    if (!valid) return;
+ 
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Надсилаємо...';
+ 
+    if (CONFIG.formAction) {
+      var data = {};
+      CONFIG.fields.forEach(function (f) {
+        var el = document.getElementById(f.id);
+        if (el) data[f.id] = el.value;
+      });
+      fetch(CONFIG.formAction, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      })
+      .then(function () { showSuccess(); })
+      .catch(function ()  { showSuccess(); }); /* показати успiх навiть при помилцi мережi */
+    } else {
+      setTimeout(showSuccess, 900);
+    }
+  });
+ 
+  function showSuccess() {
+    formInner.style.display = 'none';
+    var succ = document.getElementById('rcSuccess');
+    succ.classList.add('rc-show');
+  }
+ 
+  /* --- Intersection Observer (reveal форми) --- */
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) {
+        formWrap.classList.add('rc-visible');
+        obs.disconnect();
+      }
+    }, { threshold: 0.15 });
+    obs.observe(formWrap);
+  } else {
+    formWrap.classList.add('rc-visible');
+  }
+ 
+})();
+</script>
+ 
+</section>
+
+<section id="reno-footer">
+
+<style id="reno-footer-fonts"></style>
+
+<style>
+#reno-footer *,
+#reno-footer *::before,
+#reno-footer *::after{box-sizing:border-box;margin:0;padding:0;}
+
+#reno-footer{width:100%;padding:72px 0 0;}
+
+#reno-footer .rf-inner{max-width:1200px;margin:0 auto;padding:0 40px;}
+
+#reno-footer .rf-top{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:48px;padding-bottom:56px;border-bottom-width:1px;border-bottom-style:solid;}
+
+#reno-footer .rf-brand-name{font-size:24px;font-weight:700;margin-bottom:16px;}
+
+#reno-footer .rf-brand-desc{font-size:14px;line-height:1.7;max-width:280px;}
+
+#reno-footer .rf-col-title{font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:20px;}
+
+#reno-footer .rf-col ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+
+#reno-footer .rf-col a{font-size:14px;text-decoration:none !important;transition:opacity 0.2s ease;}
+
+#reno-footer .rf-col a:hover{opacity:0.7;}
+
+#reno-footer .rf-contact-item{font-size:14px;line-height:1.6;margin-bottom:12px;}
+
+#reno-footer .rf-socials{display:flex;gap:10px;margin-top:20px;}
+
+#reno-footer .rf-social{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none !important;transition:transform 0.2s ease, background 0.2s ease;}
+
+#reno-footer .rf-social:hover{transform:translateY(-3px);}
+
+#reno-footer .rf-social svg{width:16px;height:16px;}
+
+#reno-footer .rf-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 0;flex-wrap:wrap;}
+
+#reno-footer .rf-copy{font-size:12px;}
+
+#reno-footer .rf-bottom-links{display:flex;gap:24px;flex-wrap:wrap;}
+
+#reno-footer .rf-bottom-links a{font-size:12px;text-decoration:none !important;}
+
+#reno-footer .rf-bottom-links a:hover{text-decoration:underline !important;}
+
+@media (max-width:900px){
+  #reno-footer .rf-top{grid-template-columns:1fr 1fr;gap:36px;}
+}
+
+@media (max-width:600px){
+  #reno-footer{padding:52px 0 0;}
+  #reno-footer .rf-inner{padding:0 20px;}
+  #reno-footer .rf-top{grid-template-columns:1fr;gap:32px;padding-bottom:40px;}
+  #reno-footer .rf-bottom{flex-direction:column;align-items:flex-start;padding:20px 0;}
+}
+</style>
+
+<div class="rf-inner">
+
+  <div class="rf-top">
+    <div class="rf-col rf-col-brand">
+      <div class="rf-brand-name" id="rfBrandName"></div>
+      <p class="rf-brand-desc" id="rfBrandDesc"></p>
+      <div class="rf-socials" id="rfSocials"></div>
+    </div>
+
+    <div class="rf-col">
+      <div class="rf-col-title" id="rfColTitle1"></div>
+      <ul id="rfLinks1"></ul>
+    </div>
+
+    <div class="rf-col">
+      <div class="rf-col-title" id="rfColTitle2"></div>
+      <ul id="rfLinks2"></ul>
+    </div>
+
+    <div class="rf-col">
+      <div class="rf-col-title" id="rfColTitle3"></div>
+      <div id="rfContacts"></div>
+    </div>
+  </div>
+
+  <div class="rf-bottom">
+    <div class="rf-copy" id="rfCopy"></div>
+    <div class="rf-bottom-links" id="rfBottomLinks"></div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+
+  /* ========================================================
+     CONFIG — ЗМІНЮЙТЕ ТІЛЬКИ ТУТ
+     ======================================================== */
+  var CONFIG = {
+
+    brandName: "RenoMaster",                                                    /* ЗМІНИТИ */
+    brandDesc: "Ремонт квартир та будинкiв пiд ключ. Прозорi кошториси, власнi бригади, гарантiя 2 роки.", /* ЗМІНИТИ */
+
+    socials: [                              /* ЗМІНИТИ: посилання на соцмережi (icon: "telegram"|"instagram"|"facebook") */
+      { icon: "telegram",  href: "https://t.me/renomaster" },
+      { icon: "instagram", href: "https://instagram.com/renomaster" }
+    ],
+
+    col1Title: "Навiгацiя",                 /* ЗМІНИТИ */
+    col1Links: [
+      { text: "Роботи",   href: "#our-works-block" },
+      { text: "Послуги",  href: "#sb2" },
+      { text: "Про нас",  href: "#about-block" },
+      { text: "Галерея",  href: "#gallery-block" }
+    ],
+
+    col2Title: "Послуги",                   /* ЗМІНИТИ */
+    col2Links: [
+      { text: "Дизайн-проєкт",   href: "#sb2" },
+      { text: "Ремонт пiд ключ", href: "#sb2" },
+      { text: "Оздоблення",     href: "#sb2" },
+      { text: "Консультацiя",   href: "#popup:myform" }
+    ],
+
+    col3Title: "Контакти",                  /* ЗМІНИТИ */
+    contacts: [
+      { text: "+38 (067) 000-00-00", href: "tel:+380670000000" },
+      { text: "info@renomaster.ua",  href: "mailto:info@renomaster.ua" },
+      { text: "вул. Соборна 12, Вiнниця", href: "https://maps.google.com" }
+    ],
+
+    copyText: "© 2026 RenoMaster. Всi права захищенi.",   /* ЗМІНИТИ */
+    bottomLinks: [                                         /* ЗМІНИТИ */
+      { text: "Полiтика конфiденцiйностi", href: "/privacy" },
+      { text: "Публiчна оферта", href: "/offer" }
+    ],
+
+    /* --- КОЛЬОРИ --- */
+    colorBg:          "#0f0d0b",
+    colorDivider:     "rgba(245,240,232,0.1)",
+    colorBrandName:   "#f5f0e8",
+    colorBrandDesc:   "rgba(245,240,232,0.55)",
+    colorColTitle:    "#c49c61",
+    colorLink:        "rgba(245,240,232,0.75)",
+    colorSocialBg:    "rgba(196,156,97,0.15)",
+    colorSocialIcon:  "#c49c61",
+    colorCopy:        "rgba(245,240,232,0.4)",
+    colorBottomLink:  "rgba(245,240,232,0.4)",
+
+    fontHeading:    "Cormorant Garamond",
+    fontBody:       "Inter",
+    fontHeadingUrl: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap",
+    fontBodyUrl:    "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+  };
+  /* ======================================================== */
+
+  var fontStyle = document.getElementById('reno-footer-fonts');
+  fontStyle.textContent =
+    '@import url("' + CONFIG.fontHeadingUrl + '");\n' +
+    '@import url("' + CONFIG.fontBodyUrl + '");';
+  var fH = '"' + CONFIG.fontHeading + '", serif';
+  var fB = '"' + CONFIG.fontBody + '", sans-serif';
+
+  var section = document.getElementById('reno-footer');
+  section.style.backgroundColor = CONFIG.colorBg;
+
+  var dividerStyle = document.createElement('style');
+  dividerStyle.textContent =
+    '#reno-footer .rf-top{border-bottom-color:' + CONFIG.colorDivider + ';}';
+  document.head.appendChild(dividerStyle);
+
+  var brandName = document.getElementById('rfBrandName');
+  brandName.textContent = CONFIG.brandName;
+  brandName.style.color = CONFIG.colorBrandName;
+  brandName.style.fontFamily = fH;
+
+  var brandDesc = document.getElementById('rfBrandDesc');
+  brandDesc.textContent = CONFIG.brandDesc;
+  brandDesc.style.color = CONFIG.colorBrandDesc;
+  brandDesc.style.fontFamily = fB;
+
+  var ICONS = {
+    telegram:  '<svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 9.5L17.5 3.5L12.5 17.5L9.5 12.5L2.5 9.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+    instagram: '<svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="16" height="16" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/></svg>',
+    facebook:  '<svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 6h2V3h-2c-1.66 0-3 1.34-3 3v2H7v3h2v6h3v-6h2l1-3h-3V6c0-.55.45-1 1-1z" fill="currentColor"/></svg>'
+  };
+
+  var socialsWrap = document.getElementById('rfSocials');
+  CONFIG.socials.forEach(function(s){
+    var a = document.createElement('a');
+    a.className = 'rf-social';
+    a.href = s.href;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.style.background = CONFIG.colorSocialBg;
+    a.style.color = CONFIG.colorSocialIcon;
+    a.innerHTML = ICONS[s.icon] || ICONS.telegram;
+    socialsWrap.appendChild(a);
+  });
+
+  function fillColTitle(id, text){
+    var el = document.getElementById(id);
+    el.textContent = text;
+    el.style.color = CONFIG.colorColTitle;
+    el.style.fontFamily = fB;
+  }
+  fillColTitle('rfColTitle1', CONFIG.col1Title);
+  fillColTitle('rfColTitle2', CONFIG.col2Title);
+  fillColTitle('rfColTitle3', CONFIG.col3Title);
+
+  function fillLinks(id, items){
+    var ul = document.getElementById(id);
+    items.forEach(function(it){
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.textContent = it.text;
+      a.href = it.href;
+      a.style.color = CONFIG.colorLink;
+      a.style.fontFamily = fB;
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+  }
+  fillLinks('rfLinks1', CONFIG.col1Links);
+  fillLinks('rfLinks2', CONFIG.col2Links);
+
+  var contactsWrap = document.getElementById('rfContacts');
+  CONFIG.contacts.forEach(function(c){
+    var div = document.createElement('div');
+    div.className = 'rf-contact-item';
+    var a = document.createElement('a');
+    a.textContent = c.text;
+    a.href = c.href;
+    a.style.color = CONFIG.colorLink;
+    a.style.fontFamily = fB;
+    a.style.textDecoration = 'none';
+    div.appendChild(a);
+    contactsWrap.appendChild(div);
+  });
+
+  var copy = document.getElementById('rfCopy');
+  copy.textContent = CONFIG.copyText;
+  copy.style.color = CONFIG.colorCopy;
+  copy.style.fontFamily = fB;
+
+  var bottomLinksWrap = document.getElementById('rfBottomLinks');
+  CONFIG.bottomLinks.forEach(function(l){
+    var a = document.createElement('a');
+    a.textContent = l.text;
+    a.href = l.href;
+    a.style.color = CONFIG.colorBottomLink;
+    a.style.fontFamily = fB;
+    bottomLinksWrap.appendChild(a);
+  });
+
+})();
+</script>
+
+</section>
+<section id="reno-popup">
+
+<style id="reno-popup-fonts"></style>
+
+<style>
+#reno-popup *,
+#reno-popup *::before,
+#reno-popup *::after{box-sizing:border-box;margin:0;padding:0;}
+
+#reno-popup .rp-overlay{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 0.3s ease;}
+
+#reno-popup .rp-overlay.rp-open{opacity:1;pointer-events:all;}
+
+#reno-popup .rp-modal{width:100%;max-width:440px;border-radius:6px;padding:44px 40px;position:relative;transform:translateY(24px) scale(0.98);transition:transform 0.35s cubic-bezier(.25,.8,.25,1);max-height:90vh;overflow-y:auto;}
+
+#reno-popup .rp-overlay.rp-open .rp-modal{transform:translateY(0) scale(1);}
+
+#reno-popup .rp-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,0.08);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s ease;}
+
+#reno-popup .rp-close:hover{background:rgba(255,255,255,0.16);}
+
+#reno-popup .rp-close svg{width:16px;height:16px;}
+
+#reno-popup .rp-title{font-size:clamp(20px,2.4vw,26px);font-weight:700;letter-spacing:-0.01em;margin-bottom:8px;padding-right:20px;}
+
+#reno-popup .rp-sub{font-size:14px;line-height:1.6;margin-bottom:28px;}
+
+#reno-popup .rp-field{margin-bottom:16px;}
+
+#reno-popup .rp-label{display:block;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:7px;opacity:0.6;}
+
+#reno-popup .rp-input,
+#reno-popup .rp-textarea{width:100%;padding:13px 16px;border-radius:3px;border-width:1px;border-style:solid;background:transparent;font-size:15px;outline:none;transition:border-color 0.2s ease, box-shadow 0.2s ease;appearance:none;-webkit-appearance:none;}
+
+#reno-popup .rp-textarea{resize:vertical;min-height:80px;}
+
+#reno-popup .rp-input:focus,
+#reno-popup .rp-textarea:focus{box-shadow:0 0 0 3px rgba(196,156,97,0.18);}
+
+#reno-popup .rp-submit{width:100%;padding:15px;border:none;border-radius:3px;font-size:14px;font-weight:600;letter-spacing:0.06em;cursor:pointer;margin-top:8px;transition:transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;}
+
+#reno-popup .rp-submit:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(196,156,97,0.3);}
+
+#reno-popup .rp-submit:disabled{opacity:0.6;cursor:not-allowed;transform:none;box-shadow:none;}
+
+#reno-popup .rp-policy{font-size:11px;line-height:1.6;opacity:0.45;margin-top:14px;text-align:center;}
+
+#reno-popup .rp-success{display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;padding:30px 0 10px;}
+
+#reno-popup .rp-success.rp-show{display:flex;}
+
+#reno-popup .rp-success-icon{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+
+#reno-popup .rp-success-icon svg{width:26px;height:26px;}
+
+#reno-popup .rp-success-title{font-size:20px;font-weight:700;letter-spacing:-0.01em;}
+
+#reno-popup .rp-success-sub{font-size:14px;line-height:1.6;opacity:0.65;}
+
+@media (max-width:480px){
+  #reno-popup .rp-modal{padding:34px 24px;}
+}
+
+@media (prefers-reduced-motion:reduce){
+  #reno-popup .rp-overlay, #reno-popup .rp-modal, #reno-popup .rp-close, #reno-popup .rp-submit{transition:none !important;}
+}
+</style>
+
+<div class="rp-overlay" id="rpOverlay" role="dialog" aria-modal="true" aria-label="Форма замовлення">
+  <div class="rp-modal" id="rpModal">
+    <button class="rp-close" id="rpClose" aria-label="Закрити">
+      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4L16 16M4 16L16 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+
+    <div id="rpFormInner">
+      <p class="rp-title" id="rpTitle"></p>
+      <p class="rp-sub" id="rpSub"></p>
+      <div id="rpFields"></div>
+      <button class="rp-submit" id="rpSubmit" type="button"></button>
+      <p class="rp-policy" id="rpPolicy"></p>
+    </div>
+
+    <div class="rp-success" id="rpSuccess">
+      <div class="rp-success-icon" id="rpSuccessIcon">
+        <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13.5L10.5 19L21 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <p class="rp-success-title" id="rpSuccessTitle"></p>
+      <p class="rp-success-sub" id="rpSuccessSub"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+
+  /* ========================================================
+     CONFIG — ЗМІНЮЙТЕ ТІЛЬКИ ТУТ
+     ======================================================== */
+  var CONFIG = {
+
+    /* За замовчуванням вікно ловить кліки по href="#popup:myform".
+       Якщо у ваших кнопках інший якір — впишіть його сюди через кому. */
+    triggerSelectors: ['a[href="#popup:myform"]'],
+
+    title:    "Безкоштовна консультацiя",                                        /* ЗМІНИТИ */
+    subtitle: "Залиште заявку — передзвонимо протягом 2 годин i надiшлемо попереднiй кошторис.", /* ЗМІНИТИ */
+
+    fields: [
+      { id: "rp_name",    label: "Ваше iм'я", type: "text",     placeholder: "Олена",              required: true  }, /* ЗМІНИТИ */
+      { id: "rp_phone",   label: "Телефон",    type: "tel",      placeholder: "+38 (0__) ___-__-__", required: true  }, /* ЗМІНИТИ */
+      { id: "rp_comment", label: "Коментар",   type: "textarea", placeholder: "Коротко про завдання...", required: false } /* ЗМІНИТИ */
+    ],
+
+    submitText:   "Надiслати заявку",           /* ЗМІНИТИ */
+    formAction:   "",                            /* ЗМІНИТИ: URL для відправки (або "" для demo-режиму) */
+    policyText:   "Надсилаючи форму, ви погоджуєтесь з",
+    policyLink:   "/privacy",
+    policyLinkText: "полiтикою конфiденцiйностi",
+
+    successTitle: "Заявку отримано",
+    successSub:   "Менеджер зв'яжеться з вами протягом 2 годин у робочий час.",
+
+    /* --- КОЛЬОРИ --- */
+    colorOverlayBg:      "rgba(10,8,5,0.75)",
+    colorModalBg:        "#151210",
+    colorTitle:          "#f5f0e8",
+    colorSub:            "rgba(245,240,232,0.65)",
+    colorLabel:          "#f5f0e8",
+    colorInput:          "rgba(245,240,232,0.07)",
+    colorInputBorder:    "rgba(245,240,232,0.15)",
+    colorInputFocus:     "#c49c61",
+    colorInputText:      "#f5f0e8",
+    colorInputPlaceholder: "rgba(245,240,232,0.35)",
+    colorSubmitBg:       "#c49c61",
+    colorSubmitText:     "#151210",
+    colorPolicy:         "rgba(245,240,232,0.4)",
+    colorPolicyLink:     "#c49c61",
+    colorCloseBg:        "rgba(245,240,232,0.08)",
+    colorCloseIcon:      "#f5f0e8",
+    colorSuccessIconBg:  "rgba(196,156,97,0.18)",
+    colorSuccessIcon:    "#c49c61",
+    colorSuccessTitle:   "#f5f0e8",
+    colorSuccessSub:     "rgba(245,240,232,0.6)",
+
+    fontHeading:    "Cormorant Garamond",
+    fontBody:       "Inter",
+    fontHeadingUrl: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap",
+    fontBodyUrl:    "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+  };
+  /* ======================================================== */
+
+  var fontStyle = document.getElementById('reno-popup-fonts');
+  fontStyle.textContent =
+    '@import url("' + CONFIG.fontHeadingUrl + '");\n' +
+    '@import url("' + CONFIG.fontBodyUrl + '");';
+  var fH = '"' + CONFIG.fontHeading + '", serif';
+  var fB = '"' + CONFIG.fontBody + '", sans-serif';
+
+  var overlay = document.getElementById('rpOverlay');
+  overlay.style.background = CONFIG.colorOverlayBg;
+
+  var modal = document.getElementById('rpModal');
+  modal.style.backgroundColor = CONFIG.colorModalBg;
+
+  var closeBtn = document.getElementById('rpClose');
+  closeBtn.style.background = CONFIG.colorCloseBg;
+  closeBtn.style.color = CONFIG.colorCloseIcon;
+
+  var title = document.getElementById('rpTitle');
+  title.textContent = CONFIG.title;
+  title.style.color = CONFIG.colorTitle;
+  title.style.fontFamily = fH;
+
+  var sub = document.getElementById('rpSub');
+  sub.textContent = CONFIG.subtitle;
+  sub.style.color = CONFIG.colorSub;
+  sub.style.fontFamily = fB;
+
+  var phStyle = document.createElement('style');
+  phStyle.textContent =
+    '#reno-popup .rp-input::placeholder, #reno-popup .rp-textarea::placeholder{color:' + CONFIG.colorInputPlaceholder + ';}' +
+    '#reno-popup .rp-input:focus, #reno-popup .rp-textarea:focus{border-color:' + CONFIG.colorInputFocus + ';}';
+  document.head.appendChild(phStyle);
+
+  var fieldsWrap = document.getElementById('rpFields');
+  CONFIG.fields.forEach(function(f){
+    var fieldDiv = document.createElement('div');
+    fieldDiv.className = 'rp-field';
+
+    var label = document.createElement('label');
+    label.className = 'rp-label';
+    label.setAttribute('for', f.id);
+    label.textContent = f.label + (f.required ? ' *' : '');
+    label.style.color = CONFIG.colorLabel;
+    label.style.fontFamily = fB;
+
+    var input;
+    if (f.type === 'textarea') {
+      input = document.createElement('textarea');
+      input.className = 'rp-textarea';
+      input.rows = 3;
+    } else {
+      input = document.createElement('input');
+      input.className = 'rp-input';
+      input.type = f.type;
+    }
+    input.id = f.id;
+    input.name = f.id;
+    input.placeholder = f.placeholder || '';
+    input.required = !!f.required;
+    input.style.backgroundColor = CONFIG.colorInput;
+    input.style.borderColor = CONFIG.colorInputBorder;
+    input.style.color = CONFIG.colorInputText;
+    input.style.fontFamily = fB;
+
+    fieldDiv.appendChild(label);
+    fieldDiv.appendChild(input);
+    fieldsWrap.appendChild(fieldDiv);
+  });
+
+  var submitBtn = document.getElementById('rpSubmit');
+  submitBtn.textContent = CONFIG.submitText;
+  submitBtn.style.backgroundColor = CONFIG.colorSubmitBg;
+  submitBtn.style.setProperty('color', CONFIG.colorSubmitText, 'important');
+  submitBtn.style.fontFamily = fB;
+
+  var policy = document.getElementById('rpPolicy');
+  policy.style.color = CONFIG.colorPolicy;
+  policy.style.fontFamily = fB;
+  if (CONFIG.policyText) {
+    policy.innerHTML = CONFIG.policyText + ' <a href="' + CONFIG.policyLink + '" style="color:' + CONFIG.colorPolicyLink + '">' + CONFIG.policyLinkText + '</a>';
+  }
+
+  var successIcon  = document.getElementById('rpSuccessIcon');
+  var successTitle = document.getElementById('rpSuccessTitle');
+  var successSub   = document.getElementById('rpSuccessSub');
+  successIcon.style.backgroundColor = CONFIG.colorSuccessIconBg;
+  successIcon.style.color = CONFIG.colorSuccessIcon;
+  successTitle.textContent = CONFIG.successTitle;
+  successTitle.style.color = CONFIG.colorSuccessTitle;
+  successTitle.style.fontFamily = fH;
+  successSub.textContent = CONFIG.successSub;
+  successSub.style.color = CONFIG.colorSuccessSub;
+  successSub.style.fontFamily = fB;
+
+  var formInner = document.getElementById('rpFormInner');
+  var successBlock = document.getElementById('rpSuccess');
+
+  function resetForm(){
+    formInner.style.display = '';
+    successBlock.classList.remove('rp-show');
+    CONFIG.fields.forEach(function(f){
+      var el = document.getElementById(f.id);
+      if (el) { el.value = ''; el.style.borderColor = CONFIG.colorInputBorder; }
+    });
+    submitBtn.disabled = false;
+    submitBtn.textContent = CONFIG.submitText;
+  }
+
+  function openPopup(){
+    overlay.classList.add('rp-open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closePopup(){
+    overlay.classList.remove('rp-open');
+    document.body.style.overflow = '';
+    setTimeout(resetForm, 300);
+  }
+
+  closeBtn.addEventListener('click', closePopup);
+  overlay.addEventListener('click', function(e){ if (e.target === overlay) closePopup(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && overlay.classList.contains('rp-open')) closePopup();
+  });
+
+  submitBtn.addEventListener('click', function(){
+    var valid = true;
+    CONFIG.fields.forEach(function(f){
+      if (f.required) {
+        var el = document.getElementById(f.id);
+        if (!el || !el.value.trim()) { valid = false; el && (el.style.borderColor = '#e05a5a'); }
+        else { el.style.borderColor = CONFIG.colorInputBorder; }
+      }
+    });
+    if (!valid) return;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Надсилаємо...';
+
+    if (CONFIG.formAction) {
+      var data = {};
+      CONFIG.fields.forEach(function(f){
+        var el = document.getElementById(f.id);
+        if (el) data[f.id] = el.value;
+      });
+      fetch(CONFIG.formAction, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      })
+      .then(function(){ showSuccess(); })
+      .catch(function(){ showSuccess(); });
+    } else {
+      setTimeout(showSuccess, 900);
+    }
+  });
+
+  function showSuccess(){
+    formInner.style.display = 'none';
+    successBlock.classList.add('rp-show');
+  }
+
+  /* --- Глобальний перехоплювач кліків --- */
+  document.addEventListener('click', function(e){
+    var trigger = null;
+    for (var i = 0; i < CONFIG.triggerSelectors.length; i++) {
+      trigger = e.target.closest(CONFIG.triggerSelectors[i]);
+      if (trigger) break;
+    }
+    if (trigger) {
+      e.preventDefault();
+      openPopup();
+    }
+  }, true);
+
+})();
+</script>
+
+</section>
